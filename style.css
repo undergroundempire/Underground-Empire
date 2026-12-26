@@ -841,9 +841,7 @@ footer a {
 }
 
 
-/* v20: gallery folders, music playlist, search and social links */
-.site-search{display:block;width:100%;margin:8px 0 18px;padding:13px 15px;border:1px solid #55401b;border-radius:9px;background:#080808;color:#fff;font:inherit}
-.gallery-search-label{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}
+/* v20: photo folders, music playlist and social links */
 .photo-folders{display:grid;gap:10px}
 .photo-folder{border:1px solid #3b301d;border-radius:11px;overflow:hidden;background:#080808}
 .folder-toggle{width:100%;display:flex;align-items:center;gap:12px;padding:16px;border:0;background:linear-gradient(100deg,#21170b,#090909);color:#f6d68d;text-align:left;font-weight:800;font-size:16px;cursor:pointer}
