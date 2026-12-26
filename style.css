@@ -795,3 +795,22 @@ footer a {
   .intro { background-position: center center !important; }
   .intro .enter-btn { top: 78% !important; width: min(66vw, 250px) !important; }
 }
+
+
+/* FINAL INTRO VISIBILITY FIX v17 */
+.intro {
+  background: #050204 url("./intro-bg.svg") center center / 100% 100% no-repeat !important;
+}
+.intro .intro-glow { display: none !important; }
+.intro .intro-art { display: none !important; }
+.intro .enter-btn {
+  left: 50% !important;
+  top: 78% !important;
+  transform: translateX(-50%) !important;
+  position: absolute !important;
+}
+.intro .enter-btn:hover { transform: translateX(-50%) scale(1.04) !important; }
+@media (max-width: 520px) {
+  .intro { background-size: 100% 100% !important; background-position: center !important; }
+  .intro .enter-btn { top: 78% !important; }
+}
