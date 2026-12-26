@@ -837,3 +837,29 @@ footer a {
 .intro .enter-btn:hover {
   transform: translate(-50%, -50%) scale(1.04) !important;
 }
+
+
+/* v20: gallery folders, music playlist, search and social links */
+.site-search{display:block;width:100%;margin:8px 0 18px;padding:13px 15px;border:1px solid #55401b;border-radius:9px;background:#080808;color:#fff;font:inherit}
+.gallery-search-label{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}
+.photo-folders{display:grid;gap:10px}
+.photo-folder{border:1px solid #3b301d;border-radius:11px;overflow:hidden;background:#080808}
+.folder-toggle{width:100%;display:flex;align-items:center;gap:12px;padding:16px;border:0;background:linear-gradient(100deg,#21170b,#090909);color:#f6d68d;text-align:left;font-weight:800;font-size:16px;cursor:pointer}
+.folder-toggle small{margin-left:auto;color:#aaa;font-size:12px;font-weight:500}
+.folder-toggle b{color:var(--gold);font-size:22px}
+.photo-folder-grid{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}
+.photo-folder-grid[hidden]{display:none}
+.photo-card{min-width:0;border:1px solid #29231a;border-radius:8px;padding:6px;background:#050505}
+.photo-card .gallery-thumb{width:100%;height:125px;object-fit:cover;cursor:zoom-in;border-radius:5px}
+.photo-card p{font-size:12px;color:#ddd;overflow-wrap:anywhere;margin:7px 2px 3px}
+.main-music-player{width:100%;margin:4px 0 12px}
+.now-playing{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}
+.song-list{display:grid;gap:7px}
+.song-row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #292929;border-radius:8px;background:#080808}
+.song-row span{overflow-wrap:anywhere}
+.song-play{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;background:#17120a;color:var(--gold);cursor:pointer;flex:none}
+.song-play.active{background:var(--gold);color:#000}
+.social-links{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.social-links a{padding:10px 18px;border:1px solid var(--gold);border-radius:24px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}
+[hidden]{display:none!important}
+@media(max-width:520px){.photo-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.folder-toggle{font-size:14px;padding:14px}}
