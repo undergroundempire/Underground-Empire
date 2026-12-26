@@ -401,7 +401,7 @@ footer a {
 
 /* INTRO LOGO SIZE */
 
-.intro img.intro-art {
+.intro .intro-art {
   position: relative;
   z-index: 2;
 
@@ -630,7 +630,7 @@ footer a {
     letter-spacing: 1px;
   }
 
-  .intro img.intro-art {
+  .intro .intro-art {
     width: 300px !important;
     height: 250px !important;
     max-width: 88vw !important;
