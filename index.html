@@ -10,14 +10,8 @@
 <link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
-<div id="intro" style="position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;">
-  <a id="enterBtn" href="#home" role="button" onclick="var x=document.getElementById('intro');if(x){x.parentNode.removeChild(x);}" style="position:relative;z-index:2147483647;display:flex;align-items:center;justify-content:center;gap:18px;width:min(62vw,250px);min-height:54px;padding:10px 18px;border:1px solid #eab94d;border-radius:50px;background:linear-gradient(110deg,#eab94d,#6d3908);color:#000;font-size:18px;font-weight:900;letter-spacing:3px;cursor:pointer;box-shadow:0 0 18px #eab94d88;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;">
-    ENTER <span aria-hidden="true">➜</span>
-  </a>
-</div>
 
-<audio id="introAudio" preload="none" playsinline
-src="intro.mp3"></audio>
+
 
 <header class="topbar">
   <a class="brand" href="#home">
@@ -106,23 +100,7 @@ src="intro.mp3"></audio>
   <a href="admin.html">Admin Login</a>
 </footer>
 
-<script>
-(function () {
-  const intro = document.getElementById("intro");
-  const audio = document.getElementById("introAudio");
-  const enter = document.getElementById("enterBtn");
-  const skip = document.getElementById("skipIntro");
-  function closeIntro(play) {
-    if (intro) { intro.classList.add("hidden"); intro.style.display = "none"; intro.style.pointerEvents = "none"; }
-    if (audio) {
-      if (play) audio.play().catch(function () {});
-      else { audio.pause(); audio.currentTime = 0; }
-    }
-  }
-  if (enter) enter.addEventListener("click", function () { closeIntro(true); });
-  if (skip) skip.addEventListener("click", function () { closeIntro(false); });
-})();
-</script>
+
 <script type="module" src="script.js?v=47"></script>
 </body>
 </html>
