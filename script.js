@@ -13,6 +13,18 @@ const db = getFirestore(app);
     audioIntro?.play().catch(() => {});
   });
 
+  const photosToggle = document.getElementById("photos-toggle");
+  const photosPanel = document.getElementById("photos-panel");
+  photosToggle?.addEventListener("click", () => {
+    if (!photosPanel) return;
+    const opening = photosPanel.hidden;
+    photosPanel.hidden = !opening;
+    photosToggle.setAttribute("aria-expanded", String(opening));
+    const arrow = photosToggle.querySelector("strong");
+    if (arrow) arrow.textContent = opening ? "⌄" : "›";
+    if (opening) photosPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
   let viewerPhotos = [];
   let viewerIndex = 0;
   function showViewerPhoto(index) {
