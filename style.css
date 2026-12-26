@@ -952,3 +952,9 @@ footer a {
 .photo-panel{max-width:1114px;margin:12px auto 18px;padding:14px 18px;border:1px solid #4a3b20;border-radius:12px;background:#090909}
 .photo-panel[hidden]{display:none!important}
 @media(max-width:520px){.photo-panel{margin:10px 12px;padding:10px}}
+
+
+/* v40: use the same static Empire Signal crown in the header and hero */
+.brand-crown{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;color:var(--gold);font-family:Georgia,"Times New Roman",serif;font-size:42px;line-height:1;filter:drop-shadow(0 0 7px #eab94d88);animation:none!important;transform:none!important}
+.hero-crown{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 8px;color:var(--gold);font-family:Georgia,"Times New Roman",serif;font-size:76px;line-height:1;filter:drop-shadow(0 0 14px #e6a91b);animation:none!important;transform:none!important}
+@media(max-width:520px){.brand-crown{width:35px;height:35px;font-size:35px}}
