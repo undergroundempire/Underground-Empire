@@ -64,8 +64,9 @@ const db = getFirestore(app);
   async function loadPublishedMedia() {
     const audioTarget = document.getElementById("public-audio");
     const videoTarget = document.getElementById("public-videos");
+    const shortsTarget = document.getElementById("public-shorts");
     const photoTarget = document.getElementById("public-photos");
-    const targets=[audioTarget,videoTarget,photoTarget];
+    const targets=[audioTarget,videoTarget,shortsTarget,photoTarget];
     try {
       if (!firebaseConfig.apiKey || !firebaseConfig.projectId) throw new Error("Firebase config missing");
       const snap = await getDocs(query(collection(db,"media"),where("status","==","published")));
@@ -109,6 +110,15 @@ const db = getFirestore(app);
         shell.append(cover,meta,seek,times,controls,listTitle,list,player);
         audioTarget.append(shell);
       }
+      const shorts=items.filter(x=>x.kind==="short");
+      shorts.forEach(item=>{
+        const target=shortsTarget;if(!target)return;
+        const card=document.createElement("article");card.className="public-media-card";
+        const h=document.createElement("h3");h.textContent=item.title||"Untitled";
+        const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=item.url;
+        card.append(h,v);target.append(card);
+      });
+      if(shortsTarget&&!shorts.length)shortsTarget.textContent="No shorts published yet.";
       const videos=items.filter(x=>x.kind==="video");
       videos.forEach(item=>{
         const target=videoTarget;if(!target)return;
