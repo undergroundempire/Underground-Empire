@@ -863,3 +863,9 @@ footer a {
 .social-links a{padding:10px 18px;border:1px solid var(--gold);border-radius:24px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}
 [hidden]{display:none!important}
 @media(max-width:520px){.photo-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.folder-toggle{font-size:14px;padding:14px}}
+
+
+/* VISITOR COUNTER */
+.visitor-counter{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px auto;color:#eab94d}
+.visitor-counter span{font-size:11px;letter-spacing:2px;font-weight:800}
+.visitor-counter strong{font-size:25px;letter-spacing:2px;color:#fff;text-shadow:0 0 12px #eab94d66}
