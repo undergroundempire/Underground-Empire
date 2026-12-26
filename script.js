@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
@@ -150,7 +150,7 @@ const db = getFirestore(app);
     }
   }
   // Daily Empire Signal: a rotating set of original messages with copy support.
-  const empireMessages = [
+  let empireMessages = [
     "REAL MUSIC. REAL VIBES. NO LIMITS.",
     "BUILT FROM THE UNDERGROUND. MADE TO BE HEARD.",
     "NO SHORTCUTS. JUST SOUND, VISION AND CULTURE.",
