@@ -146,5 +146,39 @@ const db = getFirestore(app);
       targets.forEach(el=>{if(el)el.textContent="Media is temporarily unavailable. Please try again later.";});
     }
   }
+  // Daily Empire Signal: a rotating set of original messages with copy support.
+  const empireMessages = [
+    "REAL MUSIC. REAL VIBES. NO LIMITS.",
+    "BUILT FROM THE UNDERGROUND. MADE TO BE HEARD.",
+    "NO SHORTCUTS. JUST SOUND, VISION AND CULTURE.",
+    "THE EMPIRE DOES NOT FOLLOW THE NOISE. IT MAKES ITS OWN.",
+    "EVERY TRACK HAS A STORY. EVERY FRAME HAS A MOMENT.",
+    "STAY ORIGINAL. KEEP THE FREQUENCY ALIVE.",
+    "FROM THE SHADOWS TO THE SPOTLIGHT — THE SOUND GOES ON."
+  ];
+  const quoteNode = document.getElementById("empire-quote");
+  const nextSignal = document.getElementById("signal-next");
+  const copySignal = document.getElementById("signal-copy");
+  const signalFeedback = document.getElementById("signal-feedback");
+  let signalIndex = Math.floor(Date.now() / 86400000) % empireMessages.length;
+  function showEmpireSignal() {
+    if (quoteNode) quoteNode.textContent = empireMessages[signalIndex];
+  }
+  nextSignal?.addEventListener("click", () => {
+    signalIndex = (signalIndex + 1) % empireMessages.length;
+    showEmpireSignal();
+    if (signalFeedback) signalFeedback.textContent = "Signal changed.";
+  });
+  copySignal?.addEventListener("click", async () => {
+    const message = quoteNode?.textContent || "";
+    try {
+      await navigator.clipboard.writeText(message);
+      if (signalFeedback) signalFeedback.textContent = "Message copied.";
+    } catch {
+      if (signalFeedback) signalFeedback.textContent = "Select and copy the message above.";
+    }
+  });
+  showEmpireSignal();
+
   loadPublishedMedia();
 })();
