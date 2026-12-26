@@ -767,3 +767,31 @@ footer a {
     width: min(68vw, 250px) !important;
   }
 }
+
+/* ROYAL THRONE INTRO BACKGROUND */
+.intro {
+  background-color: #050204 !important;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.48)), url("intro-bg.svg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+.intro .intro-glow {
+  background: linear-gradient(180deg, rgba(4,0,3,.08) 0%, rgba(5,0,3,.12) 58%, rgba(0,0,0,.62) 100%) !important;
+}
+.intro .intro-art { display: none !important; }
+.intro .enter-btn {
+  position: absolute !important;
+  left: 50% !important;
+  top: 78% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  z-index: 5 !important;
+  width: min(62vw, 250px) !important;
+  min-height: 54px !important;
+}
+.intro .enter-btn:hover { transform: translateX(-50%) scale(1.04) !important; }
+@media (max-width: 520px) {
+  .intro { background-position: center center !important; }
+  .intro .enter-btn { top: 78% !important; width: min(66vw, 250px) !important; }
+}
