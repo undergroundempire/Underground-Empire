@@ -710,3 +710,19 @@ footer a {
     font-size: 17px;
   }
 }
+
+
+/* INTRO CROWN EMOJI - STATIC */
+.intro .crown-emoji {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 auto 18px !important;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(105px, 27vw, 180px) !important;
+  line-height: 1.15 !important;
+  text-align: center;
+  filter: drop-shadow(0 0 18px #eab94d);
+  animation: none !important;
+}
