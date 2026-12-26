@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#050505">
 <meta name="description" content="Underground Empire — Bohee Official. Real music, real vibes, underground culture.">
 <title>Underground Empire | Bohee Official</title>
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 <div id="intro" style="position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto;">
@@ -86,6 +86,20 @@ src="intro.mp3"></audio>
   </div>
 </section>
 
+<section class="empire-signal" aria-labelledby="signal-title">
+  <div class="signal-orbit" aria-hidden="true">♛</div>
+  <div class="signal-content">
+    <p class="signal-kicker">THE EMPIRE TRANSMISSION</p>
+    <h2 id="signal-title">EMPIRE <em>SIGNAL</em></h2>
+    <p id="empire-quote" class="empire-quote">REAL MUSIC. REAL VIBES. NO LIMITS.</p>
+    <div class="signal-actions">
+      <button id="signal-next" type="button">NEW SIGNAL ↻</button>
+      <button id="signal-copy" type="button">COPY MESSAGE</button>
+    </div>
+    <small id="signal-feedback" aria-live="polite">A new message from the underground.</small>
+  </div>
+</section>
+
 <section class="panel section" id="upcoming">
   <h2>COMING <em>SOON</em></h2>
   <p>New releases and announcements will appear here.</p>
@@ -126,6 +140,6 @@ src="intro.mp3"></audio>
   if (skip) skip.addEventListener("click", function () { closeIntro(false); });
 })();
 </script>
-<script type="module" src="script.js?v=26"></script>
+<script type="module" src="script.js?v=28"></script>
 </body>
 </html>
