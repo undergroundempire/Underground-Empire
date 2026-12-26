@@ -1,11 +1,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, updateDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 import { firebaseConfig, ADMIN_UID } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app), db = getFirestore(app), storage = getStorage(app);
+const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const loginPanel = $("loginPanel"), dashboard = $("dashboard");
 let previewUrl = null;
@@ -61,16 +60,22 @@ $("uploadForm").addEventListener("submit", async e => {
   if (file.size > 100 * 1024 * 1024) return message("uploadMessage", "File is over 100 MB. Choose a smaller file.");
   const btn = e.submitter; btn.disabled = true; message("uploadMessage", "Uploading file… please keep this page open.");
   try {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = `media/${user.uid}/${Date.now()}-${safeName}`;
-    const fileRef = ref(storage, path);
-    await uploadBytes(fileRef, file, { contentType: file.type });
-    const url = await getDownloadURL(fileRef);
-    await addDoc(collection(db, "media"), { title, kind, fileName: file.name, storagePath: path, url, status: "draft", createdAt: serverTimestamp(), createdBy: user.uid });
+    const resourceType = kind === "photo" ? "image" : "video";
+    const uploadUrl = `https://api.cloudinary.com/v1_1/nortbaze/${resourceType}/upload`;
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "Undergroundempire");
+    const cloudinaryResponse = await fetch(uploadUrl, { method: "POST", body: formData });
+    const cloudinaryData = await cloudinaryResponse.json();
+    if (!cloudinaryResponse.ok || !cloudinaryData.secure_url) {
+      throw new Error(cloudinaryData.error?.message || "Cloudinary upload failed");
+    }
+    const url = cloudinaryData.secure_url;
+    await addDoc(collection(db, "media"), { title, kind, fileName: file.name, url, cloudinaryPublicId: cloudinaryData.public_id, status: "draft", createdAt: serverTimestamp(), createdBy: user.uid });
     message("uploadMessage", "Uploaded as a draft. Check it below, then press Publish.");
     $("uploadForm").reset(); $("file").accept = "image/*"; showPreview(null); await loadMedia();
   } catch (err) {
-    console.error(err); message("uploadMessage", "Upload failed. Check Firebase config, Storage setup, Rules and billing.");
+    console.error(err); message("uploadMessage", "Upload failed. Check Cloudinary preset and Firebase Firestore configuration.");
   } finally { btn.disabled = false; }
 });
 
