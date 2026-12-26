@@ -38,22 +38,20 @@ const db = getFirestore(app);
   }
   setupVisitorCounter();
 
-  function openPhotoViewer(url, title) {
+  let viewerPhotos = [];\n  let viewerIndex = 0;\n  function showViewerPhoto(index) {\n    if (!viewerPhotos.length) return;\n    viewerIndex = (index + viewerPhotos.length) % viewerPhotos.length;\n    const p = viewerPhotos[viewerIndex];\n    const viewer = document.getElementById("photo-viewer");\n    if (!viewer) return;\n    viewer.querySelector(".photo-large").src = p.url;\n    viewer.querySelector(".photo-large").alt = p.title || "Gallery photo";\n    viewer.querySelector(".photo-title").textContent = (p.title || "Gallery photo") + "  •  " + (viewerIndex + 1) + " / " + viewerPhotos.length;\n    const link = viewer.querySelector(".photo-download");\n    link.href = p.url;\n    link.setAttribute("download", (p.title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");\n  }\n\n  function openPhotoViewer(url, title) {
     let viewer = document.getElementById("photo-viewer");
     if (!viewer) {
       viewer = document.createElement("div");
       viewer.id = "photo-viewer";
       viewer.className = "photo-viewer";
-      viewer.innerHTML = '<div class="photo-viewer-box"><button class="photo-close" type="button" aria-label="Close">×</button><img class="photo-large" alt=""><p class="photo-title"></p><a class="photo-download" download>DOWNLOAD PHOTO</a></div>';
+      viewer.innerHTML = '<div class="photo-viewer-box"><button class="photo-close" type="button" aria-label="Close">×</button><button class="photo-prev" type="button" aria-label="Previous photo">‹</button><img class="photo-large" alt=""><button class="photo-next" type="button" aria-label="Next photo">›</button><p class="photo-title"></p><a class="photo-download" download>DOWNLOAD PHOTO</a></div>';
       document.body.append(viewer);
-      viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest(".photo-close")) viewer.classList.remove("open"); });
+      viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest(".photo-close")) viewer.classList.remove("open"); });\n      viewer.querySelector(".photo-prev").addEventListener("click", () => showViewerPhoto(viewerIndex - 1));\n      viewer.querySelector(".photo-next").addEventListener("click", () => showViewerPhoto(viewerIndex + 1));
     }
-    viewer.querySelector(".photo-large").src = url;
-    viewer.querySelector(".photo-large").alt = title;
-    viewer.querySelector(".photo-title").textContent = title;
-    const link = viewer.querySelector(".photo-download");
-    link.href = url;
-    link.setAttribute("download", (title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");
+    const existing = viewerPhotos.findIndex(p => p.url === url);
+    if (existing >= 0) viewerIndex = existing;
+    else { viewerPhotos = [{url,title}]; viewerIndex = 0; }
+    showViewerPhoto(viewerIndex);
     viewer.classList.add("open");
   }
 
@@ -80,14 +78,40 @@ const db = getFirestore(app);
       const songs=items.filter(x=>x.kind==="audio");
       if (!songs.length && audioTarget) audioTarget.textContent="No songs published yet.";
       if (songs.length && audioTarget) {
-        const player=document.createElement("audio"); player.controls=true; player.preload="none"; player.className="main-music-player";
-        const now=document.createElement("p"); now.className="now-playing"; now.textContent="Select a song to play";
-        const list=document.createElement("div"); list.className="song-list";
+        const player=document.createElement("audio"); player.preload="metadata"; player.className="main-music-player";
+        const shell=document.createElement("div"); shell.className="premium-player";
+        const cover=document.createElement("div"); cover.className="player-cover"; cover.innerHTML='<span>♬</span><small>UNDERGROUND EMPIRE</small>';
+        const meta=document.createElement("div"); meta.className="player-meta";
+        const eyebrow=document.createElement("small"); eyebrow.textContent="NOW PLAYING";
+        const now=document.createElement("strong"); now.textContent="Choose a track";
+        meta.append(eyebrow,now);
+        const seek=document.createElement("input"); seek.type="range";seek.min="0";seek.max="1000";seek.value="0";seek.className="player-seek";seek.setAttribute("aria-label","Song progress");
+        const times=document.createElement("div");times.className="player-times";
+        const elapsed=document.createElement("span");elapsed.textContent="0:00";
+        const duration=document.createElement("span");duration.textContent="0:00";times.append(elapsed,duration);
+        const controls=document.createElement("div");controls.className="player-controls";
+        const prev=document.createElement("button");prev.type="button";prev.textContent="|◀";prev.setAttribute("aria-label","Previous song");
+        const play=document.createElement("button");play.type="button";play.className="player-main-play";play.textContent="▶";play.setAttribute("aria-label","Play");
+        const next=document.createElement("button");next.type="button";next.textContent="▶|";next.setAttribute("aria-label","Next song");
+        controls.append(prev,play,next);
+        const listTitle=document.createElement("div");listTitle.className="playlist-heading";listTitle.textContent="YOUR PLAYLIST";
+        const list=document.createElement("div");list.className="song-list";
         let current=-1;
-        function playSong(i){if(i<0||i>=songs.length)return;current=i;player.src=songs[i].url;now.textContent="NOW PLAYING: "+(songs[i].title||"Untitled");player.play().catch(()=>{});list.querySelectorAll("button").forEach((b,n)=>b.classList.toggle("active",n===i));}
-        player.addEventListener("ended",()=>{if(current<songs.length-1)playSong(current+1);});
-        songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);registerSearch(row,song.title);});
-        audioTarget.append(player,now,list);
+        const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
+        function syncRows(){list.querySelectorAll(".song-row").forEach((row,n)=>{row.classList.toggle("active",n===current);const b=row.querySelector("button");if(b)b.textContent=n===current&& !player.paused?"Ⅱ":"▶";});}
+        function playSong(i){if(!songs.length)return;current=(i+songs.length)%songs.length;player.src=songs[current].url;now.textContent=songs[current].title||"Untitled";player.play().then(()=>{play.textContent="Ⅱ";play.setAttribute("aria-label","Pause");syncRows();}).catch(()=>{play.textContent="▶";});syncRows();}
+        play.addEventListener("click",()=>{if(current<0){playSong(0);return;}if(player.paused){player.play().then(()=>{play.textContent="Ⅱ";syncRows();}).catch(()=>{});}else{player.pause();play.textContent="▶";syncRows();}});
+        prev.addEventListener("click",()=>playSong(current<=0?songs.length-1:current-1));
+        next.addEventListener("click",()=>playSong(current<0?0:(current+1)%songs.length));
+        player.addEventListener("ended",()=>playSong((current+1)%songs.length));
+        player.addEventListener("play",()=>{play.textContent="Ⅱ";play.setAttribute("aria-label","Pause");syncRows();});
+        player.addEventListener("pause",()=>{play.textContent="▶";play.setAttribute("aria-label","Play");syncRows();});
+        player.addEventListener("loadedmetadata",()=>{duration.textContent=fmt(player.duration);});
+        player.addEventListener("timeupdate",()=>{elapsed.textContent=fmt(player.currentTime);if(Number.isFinite(player.duration)&&player.duration>0)seek.value=String(Math.round(player.currentTime/player.duration*1000));});
+        seek.addEventListener("input",()=>{if(Number.isFinite(player.duration)&&player.duration>0)player.currentTime=Number(seek.value)/1000*player.duration;});
+        songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.setAttribute("aria-label","Play "+(song.title||"song"));b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);registerSearch(row,song.title);});
+        shell.append(cover,meta,seek,times,controls,listTitle,list,player);
+        audioTarget.append(shell);
       }
       const videos=items.filter(x=>x.kind==="video");
       videos.forEach(item=>{
@@ -117,7 +141,7 @@ const db = getFirestore(app);
             let rendered=false;
             toggle.addEventListener("click",()=>{
               const opening=grid.hidden;grid.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));arrow.textContent=opening?"−":"＋";
-              if(opening&&!rendered){folderItems.forEach(p=>{const card=document.createElement("article");card.className="photo-card";const img=document.createElement("img");img.className="gallery-thumb";img.alt=p.title||"Gallery photo";img.loading="lazy";img.src=p.url;img.addEventListener("click",()=>openPhotoViewer(p.url,p.title||"Gallery photo"));const caption=document.createElement("p");caption.textContent=p.title||"Photo";card.append(img,caption);grid.append(card);registerSearch(card,(folder+" "+p.title));});rendered=true;}
+              if(opening&&!rendered){folderItems.forEach(p=>{const card=document.createElement("article");card.className="photo-card";const img=document.createElement("img");img.className="gallery-thumb";img.alt=p.title||"Gallery photo";img.loading="lazy";img.src=p.url;img.addEventListener("click",()=>{viewerPhotos=folderItems.map(x=>({url:x.url,title:x.title||"Gallery photo"}));openPhotoViewer(p.url,p.title||"Gallery photo");});const caption=document.createElement("p");caption.textContent=p.title||"Photo";card.append(img,caption);grid.append(card);registerSearch(card,(folder+" "+p.title));});rendered=true;}
             });
             section.append(toggle,grid);photoTarget.append(section);registerSearch(section,folder+" "+folderItems.map(p=>p.title).join(" "));
           });
