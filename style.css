@@ -726,3 +726,8 @@ footer a {
   filter: drop-shadow(0 0 18px #eab94d);
   animation: none !important;
 }
+
+
+/* INLINE SVG CROWN: static, self-contained, no image file required */
+.intro .crown-emoji { display:flex !important; align-items:center; justify-content:center; width:min(78vw,260px) !important; height:190px !important; margin:0 auto 18px !important; filter:drop-shadow(0 0 18px rgba(234,185,77,.8)); animation:none !important; }
+.intro .crown-emoji svg { display:block !important; width:100% !important; height:100% !important; overflow:visible; }
