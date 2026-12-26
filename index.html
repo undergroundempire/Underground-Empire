@@ -12,7 +12,35 @@
 <body>
 <div class="intro" id="intro">
   <div class="intro-glow"></div>
-  <div class="intro-art crown-emoji" role="img" aria-label="Crown">👑</div>
+  <div class="intro-art crown-emoji" role="img" aria-label="Underground Empire royal crown">
+    <svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="royalGold" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stop-color="#fff8c9"/><stop offset=".24" stop-color="#ffe27a"/>
+          <stop offset=".58" stop-color="#d99a20"/><stop offset="1" stop-color="#75400b"/>
+        </linearGradient>
+        <linearGradient id="royalShade" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff2ad"/><stop offset="1" stop-color="#a75b0b"/>
+        </linearGradient>
+        <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#ffb5b5"/><stop offset=".45" stop-color="#ed1738"/><stop offset="1" stop-color="#650018"/>
+        </linearGradient>
+        <filter id="crownGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="160" cy="220" rx="112" ry="12" fill="#d99a20" opacity=".25"/>
+      <path d="M48 174 27 65Q24 48 40 61L100 111 145 30Q153 13 162 30L211 111 278 59Q294 47 291 67L270 174Z" fill="url(#royalGold)" stroke="#6b3908" stroke-width="9" stroke-linejoin="round" filter="url(#crownGlow)"/>
+      <path d="M48 174Q160 198 270 174L258 207Q160 230 60 207Z" fill="url(#royalShade)" stroke="#6b3908" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M62 181Q160 204 256 181" fill="none" stroke="#fff5c5" stroke-width="7" stroke-linecap="round"/>
+      <path d="M160 87 184 116 160 150 136 116Z" fill="url(#ruby)" stroke="#6b3908" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M160 95 169 116 160 139 151 116Z" fill="#ffd4d4" opacity=".7"/>
+      <circle cx="40" cy="58" r="13" fill="#ffe88b" stroke="#75400b" stroke-width="6"/>
+      <circle cx="153" cy="24" r="14" fill="#fff4bd" stroke="#75400b" stroke-width="6"/>
+      <circle cx="288" cy="57" r="13" fill="#ffe88b" stroke="#75400b" stroke-width="6"/>
+      <path d="M78 143 91 153M242 143 229 153" stroke="#fff5c5" stroke-width="7" stroke-linecap="round"/>
+      <path d="M82 35l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#fff3b1"/>
+      <path d="M244 24l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#fff3b1"/>
+    </svg>
+  </div>
   
   <button id="enterBtn" class="enter-btn" type="button">
     <span class="enter-label">ENTER</span>
