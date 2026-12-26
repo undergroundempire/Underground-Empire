@@ -902,3 +902,22 @@ footer a {
 .photo-prev{grid-column:1;grid-row:1}.photo-next{grid-column:3;grid-row:1}
 .photo-download{grid-column:1/-1;justify-self:center}
 @media(max-width:520px){.premium-player{padding:12px;grid-template-columns:70px 1fr}.player-cover{min-height:70px}.photo-folder-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 8px 10px}.photo-card .gallery-thumb{height:100px}.photo-viewer-box{grid-template-columns:32px minmax(0,1fr) 32px;gap:5px}.photo-prev,.photo-next{width:30px;height:42px}.photo-viewer .photo-large{max-height:65vh}}
+
+
+/* EMPIRE SIGNAL — signature interactive message panel */
+.empire-signal{position:relative;isolation:isolate;overflow:hidden;max-width:1114px;margin:18px auto;padding:28px 22px;border:1px solid #8b6a2f;border-radius:18px;background:radial-gradient(ellipse at 12% 50%,#33230d 0%,#100d08 42%,#050505 78%);box-shadow:0 12px 35px #0009;text-align:center}
+.empire-signal:before,.empire-signal:after{content:"";position:absolute;z-index:-1;border:1px solid #c49b4b33;border-radius:50%;width:230px;height:230px;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.empire-signal:after{width:290px;height:290px;border-style:dashed;animation:signalOrbit 36s linear infinite}
+.signal-orbit{font-size:42px;line-height:1;color:#eab94d;filter:drop-shadow(0 0 14px #eab94d88)}
+.signal-content{position:relative}
+.signal-kicker{margin:12px 0 7px;color:#caa45a;font-size:10px;font-weight:900;letter-spacing:4px}
+.empire-signal h2{margin:0;color:#fff;font-size:clamp(23px,5vw,34px);letter-spacing:2px}
+.empire-signal h2 em{font-style:normal;color:#eab94d}
+.empire-quote{max-width:650px;min-height:54px;margin:18px auto;color:#fff;font-size:clamp(16px,3.5vw,22px);font-weight:900;line-height:1.4;letter-spacing:1px;text-shadow:0 0 16px #eab94d55}
+.signal-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.signal-actions button{min-height:42px;padding:10px 18px;border:1px solid #b18a43;border-radius:24px;background:#171108;color:#f2d28e;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.signal-actions button:first-child{background:linear-gradient(110deg,#eab94d,#8c5c17);color:#090909}
+.signal-actions button:active{transform:scale(.97)}
+#signal-feedback{display:block;margin-top:13px;color:#9e927b;font-size:11px}
+@keyframes signalOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:520px){.empire-signal{margin:14px 18px;padding:24px 14px}.signal-actions button{flex:1;min-width:130px}}
