@@ -655,3 +655,10 @@ footer a {
 /* ==================================================
    UNDERGROUND EMPIRE CSS COMPLETE
 ================================================== */
+
+
+/* PUBLIC MEDIA CARDS */
+.public-media-card{min-width:0;padding:12px;border:1px solid #292929;border-radius:10px;background:#080808}
+.public-media-card h3{margin:0 0 10px;font-size:16px;color:#f2d28a;overflow-wrap:anywhere}
+.public-media-card img,.public-media-card video{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:7px;background:#000}
+.public-media-card audio{display:block;width:100%}
