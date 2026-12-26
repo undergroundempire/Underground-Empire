@@ -80,7 +80,7 @@ button {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  animation: crownSpin 12s linear infinite;
+  animation: none;
 }
 
 .brand b {
@@ -165,7 +165,7 @@ button {
 
   object-fit: contain;
 
-  animation: crownSpin 14s linear infinite;
+  animation: none;
 
   filter: drop-shadow(0 0 14px #e6a91b);
 }
