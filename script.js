@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, getDocs, query, where, doc, setDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
@@ -12,31 +12,6 @@ const db = getFirestore(app);
     intro?.classList.add("hidden");
     audioIntro?.play().catch(() => {});
   });
-
-
-  // Count one visit per browser tab session and display the shared total.
-  function setupVisitorCounter() {
-    const target = document.getElementById("visitor-count");
-    if (!target) return;
-    const counterRef = doc(db, "siteStats", "visitors");
-    try {
-      if (!sessionStorage.getItem("ue-visit-counted")) {
-        sessionStorage.setItem("ue-visit-counted", "yes");
-        setDoc(counterRef, { total: increment(1) }, { merge: true })
-          .catch(error => console.warn("Visitor counter update failed:", error));
-      }
-    } catch (error) {
-      console.warn("Visitor session unavailable:", error);
-    }
-    onSnapshot(counterRef, snap => {
-      const total = snap.exists() ? Number(snap.data().total || 0) : 0;
-      target.textContent = total.toLocaleString("en-IN");
-    }, error => {
-      console.warn("Visitor counter read failed:", error);
-      target.textContent = "—";
-    });
-  }
-  setupVisitorCounter();
 
   let viewerPhotos = [];
   let viewerIndex = 0;
