@@ -113,7 +113,8 @@ const db = getFirestore(app);
         player.addEventListener("timeupdate",()=>{elapsed.textContent=fmt(player.currentTime);if(Number.isFinite(player.duration)&&player.duration>0)seek.value=String(Math.round(player.currentTime/player.duration*1000));});
         seek.addEventListener("input",()=>{if(Number.isFinite(player.duration)&&player.duration>0)player.currentTime=Number(seek.value)/1000*player.duration;});
         songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.setAttribute("aria-label","Play "+(song.title||"song"));b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);});
-        playlistWrap.append(listTitle,list);\n        shell.append(cover,meta,seek,times,controls,playlistWrap,player);
+        playlistWrap.append(listTitle,list);
+        shell.append(cover,meta,seek,times,controls,playlistWrap,player);
         audioTarget.append(shell);
       }
       const shorts=items.filter(x=>x.kind==="short");
