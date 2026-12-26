@@ -11,4 +11,4 @@ export const firebaseConfig = {
 
 // Paste the UID of your own admin account from Firebase Authentication > Users.
 // Do not use an email address here; use the exact UID.
-export const ADMIN_UID = "PASTE_ADMIN_UID";
+export const ADMIN_UID = "YLMuCn6P34XddV9ZCFEJApoOP1u2";
