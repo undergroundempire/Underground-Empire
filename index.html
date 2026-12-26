@@ -1,106 +1,87 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="Underground Empire — Bohee Official. Real music, real vibes, underground culture.">
-<title>Underground Empire | Bohee Official</title>
-<link rel="stylesheet" href="style.css?v=49">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Underground Empire — Real Music, Real Vibes, Underground Culture.">
+<title>Underground Empire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css?v=50">
 </head>
 <body>
-
-
+<div class="intro" id="intro">
+  <div class="intro-mark">♛</div>
+  <p class="intro-overline">WELCOME TO THE</p>
+  <h1>UNDERGROUND <span>EMPIRE</span></h1>
+  <p class="intro-tag">REAL MUSIC · REAL VIBES · UNDERGROUND CULTURE</p>
+  <button id="enterBtn" class="enter-btn" type="button">ENTER THE EMPIRE <span>↗</span></button>
+  <button id="skipIntro" class="skip-btn" type="button">SKIP INTRO</button>
+</div>
+<audio id="introAudio" src="./intro.mp3" preload="none"></audio>
 
 <header class="topbar">
-  <a class="brand" href="#home">
-    <span class="brand-crown" aria-hidden="true">♛</span>
-    <span>UNDERGROUND <b>EMPIRE</b></span>
-  </a>
-  <a class="admin-login" href="admin.html">ADMIN LOGIN</a>
+  <a class="brand" href="#home" aria-label="Underground Empire home"><span class="brand-mark">♛</span><span>UNDERGROUND <b>EMPIRE</b></span></a>
+  <a class="admin-link" href="./admin.html">ADMIN LOGIN <span>↗</span></a>
 </header>
 
 <main id="home">
-
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-inner">
-    <span class="hero-crown" aria-hidden="true">♛</span>
-    <p class="eyebrow">PRESENTS</p>
-    <h1>UNDERGROUND <em>EMPIRE</em></h1>
-    <p class="artist">BOHEE VEXER &amp; FLEXER</p>
-    <p class="tagline">REAL MUSIC / REAL VIBES / UNDERGROUND CULTURE</p>
-    <strong class="no-limits">— NO LIMITS —</strong>
+  <div class="hero-grid"></div><div class="hero-content">
+    <p class="eyebrow"><span></span> INDEPENDENT MUSIC & CULTURE <span></span></p>
+    <div class="hero-crown">♛</div>
+    <h1>UNDERGROUND<br><em>EMPIRE</em></h1>
+    <p class="hero-artists">BOHEE <span>VEXER</span> &amp; FLEXER</p>
+    <p class="hero-tagline">REAL MUSIC / REAL VIBES / UNDERGROUND CULTURE</p>
+    <div class="hero-rule"><span></span> NO LIMITS <span></span></div>
+    <a class="discover-link" href="#explore">DISCOVER THE EMPIRE <b>↓</b></a>
   </div>
 </section>
 
-<section class="tiles">
-  <a class="tile" href="#songs"><i>♫</i><span><small>THE SOUND</small><b>MUSIC</b></span><strong>›</strong></a>
-  <button class="tile photo-tile" id="photos-toggle" type="button" aria-expanded="false" aria-controls="photos-panel"><i>▧</i><span><small>THE COLLECTION</small><b>PHOTO</b></span><strong>›</strong></button>
-  <a class="tile" href="#shorts"><i>▣</i><span><small>QUICK WATCH</small><b>SHORTS</b></span><strong>›</strong></a>
-  <a class="tile" href="#videos"><i>▶</i><span><small>WATCH</small><b>VIDEOS</b></span><strong>›</strong></a>
-</section>
-<div id="photos-panel" class="photo-panel" hidden><div id="public-photos" class="photo-folders"><p class="empty">Your photos will appear here.</p></div></div>
-
-<div class="content-grid">
-  <section class="panel" id="songs">
-    <h2>LATEST <em>RELEASES</em></h2>
-    <div id="public-audio" class="media-grid">
-      <p class="empty">Your songs will appear here.</p>
-    </div>
-  </section>
-
-  <section class="panel" id="shorts">
-    <h2>EMPIRE <em>SHORTS</em></h2>
-    <div id="public-shorts" class="media-grid"><p class="empty">Your shorts will appear here.</p></div>
-  </section>
-
-  <section class="panel" id="videos">
-    <h2>OFFICIAL <em>VIDEOS</em></h2>
-    <div id="public-videos" class="media-grid">
-      <p class="empty">Your videos will appear here.</p>
-    </div>
-  </section>
-</div>
-<section class="empire-signal" aria-labelledby="signal-title">
-  <div class="signal-orbit" aria-hidden="true">♛</div>
-  <div class="signal-content">
-    <p class="signal-kicker">THE EMPIRE TRANSMISSION</p>
-    <h2 id="signal-title">EMPIRE <em>SIGNAL</em></h2>
-    <p id="empire-quote" class="empire-quote">REAL MUSIC. REAL VIBES. NO LIMITS.</p>
-    <div class="signal-actions">
-      <button id="signal-next" type="button">NEW SIGNAL ↻</button>
-      <button id="signal-copy" type="button">COPY MESSAGE</button>
-    </div>
-    <small id="signal-feedback" aria-live="polite">A new message from the underground.</small>
+<section class="explore section-wrap" id="explore">
+  <div class="section-heading"><p>ENTER THE WORLD</p><h2>EXPLORE <em>THE EMPIRE</em></h2></div>
+  <div class="tile-grid">
+    <a class="feature-tile" href="#music"><span class="tile-icon">♫</span><span class="tile-label">THE SOUND</span><strong>MUSIC</strong><span class="tile-arrow">↗</span></a>
+    <button class="feature-tile" id="photos-toggle" type="button" aria-expanded="false" aria-controls="photos-panel"><span class="tile-icon">▧</span><span class="tile-label">THE COLLECTION</span><strong>PHOTO</strong><span class="tile-arrow">↗</span></button>
+    <a class="feature-tile" href="#shorts"><span class="tile-icon">▣</span><span class="tile-label">QUICK WATCH</span><strong>SHORTS</strong><span class="tile-arrow">↗</span></a>
+    <a class="feature-tile" href="#videos"><span class="tile-icon">▶</span><span class="tile-label">THE VISUALS</span><strong>VIDEOS</strong><span class="tile-arrow">↗</span></a>
   </div>
+  <div id="photos-panel" class="photo-panel" hidden><div class="panel-top"><h3>PHOTO <em>ARCHIVE</em></h3><span>THE EMPIRE COLLECTION</span></div><div id="public-photos" class="photo-folders"><p class="empty">Photos will appear here when published.</p></div></div>
 </section>
 
-<section class="panel section" id="upcoming">
-  <h2>COMING <em>SOON</em></h2>
-  <p>New releases and announcements will appear here.</p>
+<section class="media-section section-wrap" id="music">
+  <div class="section-heading"><p>LISTEN TO THE FREQUENCY</p><h2>EMPIRE <em>PLAYLIST</em></h2></div>
+  <div id="public-audio" class="media-grid"><p class="empty">New music coming soon.</p></div>
+</section>
+<section class="media-section section-wrap" id="shorts">
+  <div class="section-heading"><p>FAST. RAW. ORIGINAL.</p><h2>EMPIRE <em>SHORTS</em></h2></div>
+  <div id="public-shorts" class="media-grid"><p class="empty">New shorts coming soon.</p></div>
+</section>
+<section class="media-section section-wrap" id="videos">
+  <div class="section-heading"><p>OFFICIAL VISUALS</p><h2>WATCH <em>THE EMPIRE</em></h2></div>
+  <div id="public-videos" class="media-grid"><p class="empty">Official videos coming soon.</p></div>
 </section>
 
-<section class="panel section" id="about">
-  <h2>ABOUT <em>THE EMPIRE</em></h2>
-  <p>Underground Empire — real music, real vibes, underground culture.</p>
+<section class="signal-section">
+  <div class="signal-inner"><div class="signal-symbol">♛</div><p class="eyebrow">THE EMPIRE TRANSMISSION</p><h2>EMPIRE <em>SIGNAL</em></h2>
+  <blockquote id="empire-quote">REAL MUSIC. REAL VIBES. NO LIMITS.</blockquote>
+  <div class="signal-actions"><button id="signal-next" type="button">NEW SIGNAL ↻</button><button id="signal-copy" type="button">COPY MESSAGE</button></div><small id="signal-feedback" aria-live="polite">A message from the underground.</small></div>
 </section>
 
+<section class="closing section-wrap">
+  <article class="info-panel" id="upcoming"><p class="eyebrow">NEXT CHAPTER</p><h2>COMING <em>SOON</em></h2><p>New releases, visuals and announcements are on the way.</p><span class="coming-line"></span></article>
+  <article class="info-panel" id="about"><p class="eyebrow">OUR CULTURE</p><h2>ABOUT <em>THE EMPIRE</em></h2><p>Built on sound. Driven by vision. Connected through culture. Underground Empire is a home for real music and original expression.</p><span class="coming-line"></span></article>
+</section>
 </main>
 
-<footer>
-  <div class="footer-brand">♛ UNDERGROUND <em>EMPIRE</em></div>
-  <p>Bohee Vexer &amp; Flexer</p>
-  <p>© 2012–2026 Underground Empire. All Rights Reserved.</p>
-  <div class="social-links" aria-label="Social media">
-    <a href="https://youtube.com/@boheeofficial" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a>
-    <a href="https://open.spotify.com/artist/4DmqbiUFrK0QehFuaCbHlI" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.58-1.05 8.5-.6 11.66 1.34.36.22.47.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.99-8.16-2.57-11.99-1.41a.94.94 0 1 1-.55-1.8c4.37-1.33 9.8-.68 13.52 1.61.44.27.58.85.31 1.29Zm.13-3.4C15.23 8.3 8.79 8.1 5.05 9.23a1.13 1.13 0 1 1-.65-2.16c4.3-1.3 11.44-1.05 15.94 1.62a1.13 1.13 0 0 1-1.24 1.94Z"/></svg></a>
-  </div>
-  <a href="admin.html">Admin Login</a>
+<footer class="footer">
+  <div class="footer-crown">♛</div><div class="footer-name">UNDERGROUND <em>EMPIRE</em></div>
+  <p>BOHEE · VEXER · FLEXER</p><p class="footer-motto">REAL MUSIC / REAL VIBES / UNDERGROUND CULTURE</p>
+  <div class="social-links"><a href="https://youtube.com/@boheeofficial" target="_blank" rel="noopener" aria-label="YouTube">YOUTUBE ↗</a><a href="https://open.spotify.com/artist/4DmqbiUFrK0QehFuaCbHlI" target="_blank" rel="noopener" aria-label="Spotify">SPOTIFY ↗</a></div>
+  <small>© 2012–2026 UNDERGROUND EMPIRE. ALL RIGHTS RESERVED.</small>
 </footer>
-
-
-<script type="module" src="script.js?v=49"></script>
+<script src="./script.js?v=50"></script>
 </body>
 </html>
