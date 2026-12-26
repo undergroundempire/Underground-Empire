@@ -944,3 +944,11 @@ footer a {
     min-height: 92px;
   }
 }
+
+
+/* PHOTO TILE: open photos directly beneath the top PHOTO button */
+.photo-tile{font:inherit;text-align:left;cursor:pointer}
+.photo-tile:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.photo-panel{max-width:1114px;margin:12px auto 18px;padding:14px 18px;border:1px solid #4a3b20;border-radius:12px;background:#090909}
+.photo-panel[hidden]{display:none!important}
+@media(max-width:520px){.photo-panel{margin:10px 12px;padding:10px}}
