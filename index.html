@@ -112,6 +112,23 @@ src="intro.mp3"></audio>
   <a href="admin.html">Admin Login</a>
 </footer>
 
+<script>
+(function () {
+  const intro = document.getElementById("intro");
+  const audio = document.getElementById("introAudio");
+  const enter = document.getElementById("enterBtn");
+  const skip = document.getElementById("skipIntro");
+  function closeIntro(play) {
+    if (intro) intro.classList.add("hidden");
+    if (audio) {
+      if (play) audio.play().catch(function () {});
+      else { audio.pause(); audio.currentTime = 0; }
+    }
+  }
+  if (enter) enter.addEventListener("click", function () { closeIntro(true); });
+  if (skip) skip.addEventListener("click", function () { closeIntro(false); });
+})();
+</script>
 <script type="module" src="script.js"></script>
 </body>
 </html>
