@@ -27,6 +27,8 @@
         <form id="uploadForm">
           <label>Title<input id="title" maxlength="120" required placeholder="Song / photo / video title"></label>
           <label>Type<select id="kind" required><option value="photo">Photo / Gallery</option><option value="audio">MP3 Song</option><option value="video">Official Video / Short</option></select></label>
+          <label id="photoFolderLabel">Photo folder<select id="photoFolder"><option>Gallery</option><option>Events</option><option>Studio</option><option>Posters</option></select></label>
+          <label id="videoCategoryLabel" class="hidden">Video section<select id="videoCategory"><option value="official">Official Video</option><option value="short">Short Video</option></select></label>
           <label>Choose file<input id="file" type="file" accept="image/*" required></label>
           <p class="hint">Choose one file at a time. Keep videos reasonably sized; Firebase usage and billing limits apply.</p>
           <div id="preview" class="preview">File preview appears here</div>
