@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 900">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#080407"/><stop offset=".5" stop-color="#26050d"/><stop offset="1" stop-color="#030203"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#ff4b16" stop-opacity=".75"/><stop offset=".55" stop-color="#a00020" stop-opacity=".38"/><stop offset="1" stop-color="#090307" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#fff6b0"/><stop offset=".22" stop-color="#f8c94b"/><stop offset=".55" stop-color="#a95b0b"/><stop offset=".82" stop-color="#ffe28a"/><stop offset="1" stop-color="#6d3908"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#c20b28"/><stop offset="1" stop-color="#35000b"/></linearGradient>
+ <linearGradient id="seat" x2="0" y2="1"><stop stop-color="#252124"/><stop offset="1" stop-color="#050405"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1640" height="900" fill="url(#bg)"/>
+<ellipse cx="820" cy="410" rx="660" ry="510" fill="url(#fire)"/>
+<g opacity=".55" fill="none" stroke="#c10b2d" stroke-width="38" filter="url(#soft)">
+ <path d="M-60 350C180 120 70 60 280 10S430 170 300 290 180 500 350 570"/>
+ <path d="M1700 350C1460 120 1570 60 1360 10S1210 170 1340 290 1460 500 1290 570"/>
+ <path d="M80 740C250 590 190 500 370 470M1560 740C1390 590 1450 500 1270 470"/>
+</g>
+<g opacity=".8">
+ <path d="M0 0H180L240 900H0Z" fill="#08080a" stroke="#9b641b" stroke-width="9"/>
+ <path d="M1460 0H1640V900H1400Z" fill="#08080a" stroke="#9b641b" stroke-width="9"/>
+ <path d="M35 0H145L185 900H75Z" fill="#171316" stroke="#d6a13b" stroke-width="4"/>
+ <path d="M1495 0H1605L1565 900H1455Z" fill="#171316" stroke="#d6a13b" stroke-width="4"/>
+ <path d="M0 125H195M0 760H225M1445 125H1640M1415 760H1640" stroke="#e5b84c" stroke-width="12"/>
+</g>
+<ellipse cx="820" cy="820" rx="620" ry="80" fill="#d34a13" opacity=".24" filter="url(#glow)"/>
+<!-- throne base -->
+<path d="M360 790L420 650H1220L1300 790L1430 900H210Z" fill="#080708" stroke="url(#gold)" stroke-width="18"/>
+<path d="M440 785L505 690H1135L1200 785Z" fill="url(#red)" stroke="url(#gold)" stroke-width="13"/>
+<path d="M510 700Q820 755 1130 700L1090 835Q820 890 550 835Z" fill="url(#gold)" stroke="#5e3108" stroke-width="13"/>
+<!-- throne back -->
+<path d="M505 670L530 360Q550 245 680 230H960Q1090 245 1110 360L1135 670Z" fill="url(#seat)" stroke="url(#gold)" stroke-width="24"/>
+<path d="M585 620L600 365Q610 290 700 280H940Q1030 290 1040 365L1055 620Z" fill="#120e12" stroke="#a66a1b" stroke-width="8"/>
+<g fill="none" stroke="#5b4540" stroke-width="8" opacity=".8">
+ <path d="M680 315L665 600M780 300L780 625M880 300L880 625M980 315L995 600"/>
+ <path d="M620 390Q820 450 1020 390M610 500Q820 560 1030 500"/>
+</g>
+<!-- lion armrests -->
+<g fill="url(#gold)" stroke="#4b2808" stroke-width="12">
+ <path d="M480 520Q370 450 355 565Q350 645 445 710L545 670 560 570Z"/>
+ <path d="M1160 520Q1270 450 1285 565Q1290 645 1195 710L1095 670 1080 570Z"/>
+ <circle cx="430" cy="565" r="62"/><circle cx="1210" cy="565" r="62"/>
+</g>
+<g fill="#24130b" opacity=".8">
+ <path d="M400 540l-25-28 37 8 18-37 15 37 38-8-25 28 15 37-43-18-42 18Z"/>
+ <path d="M1240 540l25-28-37 8-18-37-15 37-38-8 25 28-15 37 43-18 42 18Z"/>
+</g>
+<!-- red velvet drape -->
+<path d="M540 620Q650 570 760 635Q820 675 880 635Q990 570 1100 620L1190 835Q820 900 450 835Z" fill="url(#red)" stroke="#8f061d" stroke-width="8"/>
+<path d="M670 625Q700 760 650 850M820 650Q790 760 820 880M970 625Q940 760 990 850" fill="none" stroke="#f34a55" stroke-width="13" opacity=".45"/>
+<!-- oversized jeweled crown -->
+<g transform="translate(420 35)">
+ <path d="M110 300L45 95Q38 70 62 88L190 185 340 15Q355 -5 370 15L520 185 648 88Q672 70 665 95L600 300Z" fill="url(#red)" stroke="url(#gold)" stroke-width="26" stroke-linejoin="round"/>
+ <path d="M115 285Q355 345 595 285L570 390Q355 455 140 390Z" fill="url(#gold)" stroke="#6d3908" stroke-width="15"/>
+ <path d="M145 310Q355 375 565 310" fill="none" stroke="#fff0a0" stroke-width="12"/>
+ <g fill="url(#gold)" stroke="#6b3908" stroke-width="12"><circle cx="55" cy="82" r="29"/><circle cx="355" cy="8" r="33"/><circle cx="655" cy="82" r="29"/><circle cx="190" cy="180" r="20"/><circle cx="520" cy="180" r="20"/></g>
+ <g fill="#c9002b" stroke="#ffdc81" stroke-width="10">
+  <path d="M355 120L405 185 355 255 305 185Z"/><path d="M190 220L220 260 190 300 160 260Z"/><path d="M520 220L550 260 520 300 490 260Z"/>
+  <path d="M80 160L102 190 80 220 58 190Z"/><path d="M630 160L652 190 630 220 608 190Z"/>
+ </g>
+ <g fill="none" stroke="#fff5c8" stroke-width="8" stroke-linecap="round"><path d="M342 140l13 25 13-25M178 230l12 17M508 230l12 17"/></g>
+ <path d="M90 420Q355 470 620 420" fill="none" stroke="#f4c75b" stroke-width="14"/>
+</g>
+<!-- floating sparks -->
+<g fill="#ffc65a"><circle cx="250" cy="330" r="5"/><circle cx="1380" cy="260" r="6"/><circle cx="310" cy="650" r="4"/><circle cx="1330" cy="690" r="5"/><circle cx="820" cy="30" r="5"/></g>
+<rect width="1640" height="900" fill="#000" opacity=".12"/>
+</svg>
