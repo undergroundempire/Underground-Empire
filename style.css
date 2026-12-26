@@ -865,12 +865,6 @@ footer a {
 @media(max-width:520px){.photo-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.folder-toggle{font-size:14px;padding:14px}}
 
 
-/* VISITOR COUNTER */
-.visitor-counter{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px auto;color:#eab94d}
-.visitor-counter span{font-size:11px;letter-spacing:2px;font-weight:800}
-.visitor-counter strong{font-size:25px;letter-spacing:2px;color:#fff;text-shadow:0 0 12px #eab94d66}
-
-
 /* PREMIUM MUSIC PLAYER */
 .premium-player{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:16px;border:1px solid #6d5427;border-radius:15px;background:radial-gradient(ellipse at top left,#29200e,#090909 65%);box-shadow:0 10px 30px #0008}
 .player-cover{grid-row:span 2;min-height:84px;border:1px solid #9b7735;border-radius:12px;background:linear-gradient(145deg,#38280c,#090909);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eab94d}
