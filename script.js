@@ -123,7 +123,7 @@ const db = getFirestore(app);
         if(!photos.length){photoTarget.textContent="No photos published yet.";}
         else {
           const groups=new Map();
-          photos.forEach(p=>{const folder=(p.folder||"Gallery").trim()||"Gallery";if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push(p);});
+          photos.forEach(p=>{const rawFolder=(p.folder||"Photos").trim()||"Photos";const folder=rawFolder==="Gallery"?"Photos":rawFolder;if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push(p);});
           [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([folder,folderItems])=>{
             const section=document.createElement("section");section.className="photo-folder";
             const toggle=document.createElement("button");toggle.type="button";toggle.className="folder-toggle";toggle.setAttribute("aria-expanded","false");
