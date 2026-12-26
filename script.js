@@ -91,8 +91,14 @@ const db = getFirestore(app);
         const play=document.createElement("button");play.type="button";play.className="player-main-play";play.textContent="▶";play.setAttribute("aria-label","Play");
         const next=document.createElement("button");next.type="button";next.textContent="▶|";next.setAttribute("aria-label","Next song");
         controls.append(prev,play,next);
-        const listTitle=document.createElement("div");listTitle.className="playlist-heading";listTitle.textContent="YOUR PLAYLIST";
-        const list=document.createElement("div");list.className="song-list";
+        const playlistWrap=document.createElement("div");playlistWrap.className="empire-playlist";
+        const listTitle=document.createElement("button");listTitle.type="button";listTitle.className="playlist-heading";listTitle.setAttribute("aria-expanded","false");
+        const listLabel=document.createElement("span");listLabel.textContent="♛  EMPIRE PLAYLIST";
+        const listCount=document.createElement("small");listCount.textContent=songs.length+" TRACKS";
+        const listArrow=document.createElement("b");listArrow.textContent="＋";
+        listTitle.append(listLabel,listCount,listArrow);
+        const list=document.createElement("div");list.className="song-list";list.hidden=true;
+        listTitle.addEventListener("click",()=>{const open=list.hidden;list.hidden=!open;listTitle.setAttribute("aria-expanded",String(open));listArrow.textContent=open?"−":"＋";});
         let current=-1;
         const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
         function syncRows(){list.querySelectorAll(".song-row").forEach((row,n)=>{row.classList.toggle("active",n===current);const b=row.querySelector("button");if(b)b.textContent=n===current&& !player.paused?"Ⅱ":"▶";});}
@@ -107,7 +113,7 @@ const db = getFirestore(app);
         player.addEventListener("timeupdate",()=>{elapsed.textContent=fmt(player.currentTime);if(Number.isFinite(player.duration)&&player.duration>0)seek.value=String(Math.round(player.currentTime/player.duration*1000));});
         seek.addEventListener("input",()=>{if(Number.isFinite(player.duration)&&player.duration>0)player.currentTime=Number(seek.value)/1000*player.duration;});
         songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.setAttribute("aria-label","Play "+(song.title||"song"));b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);});
-        shell.append(cover,meta,seek,times,controls,listTitle,list,player);
+        playlistWrap.append(listTitle,list);\n        shell.append(cover,meta,seek,times,controls,playlistWrap,player);
         audioTarget.append(shell);
       }
       const shorts=items.filter(x=>x.kind==="short");
