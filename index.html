@@ -113,7 +113,7 @@ src="intro.mp3"></audio>
   const enter = document.getElementById("enterBtn");
   const skip = document.getElementById("skipIntro");
   function closeIntro(play) {
-    if (intro) intro.classList.add("hidden");
+    if (intro) { intro.classList.add("hidden"); intro.style.display = "none"; intro.style.pointerEvents = "none"; }
     if (audio) {
       if (play) audio.play().catch(function () {});
       else { audio.pause(); audio.currentTime = 0; }
