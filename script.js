@@ -182,6 +182,23 @@ const db = getFirestore(app);
     }
   });
   showEmpireSignal();
+  async function loadHomepageContent(){
+    try{
+      const snap=await getDoc(doc(db,"siteContent","homepage"));
+      if(!snap.exists())return;
+      const data=snap.data();
+      if(Array.isArray(data.signalMessages)&&data.signalMessages.length){
+        empireMessages=data.signalMessages;
+        signalIndex=Math.floor(Date.now()/86400000)%empireMessages.length;
+        showEmpireSignal();
+      }
+      const coming=document.querySelector("#upcoming p");
+      const about=document.querySelector("#about p");
+      if(coming&&typeof data.comingSoonText==="string")coming.textContent=data.comingSoonText;
+      if(about&&typeof data.aboutText==="string")about.textContent=data.aboutText;
+    }catch(error){console.warn("Homepage content unavailable:",error);}
+  }
+  loadHomepageContent();
 
   loadPublishedMedia();
 })();
