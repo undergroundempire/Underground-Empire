@@ -869,3 +869,42 @@ footer a {
 .visitor-counter{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px auto;color:#eab94d}
 .visitor-counter span{font-size:11px;letter-spacing:2px;font-weight:800}
 .visitor-counter strong{font-size:25px;letter-spacing:2px;color:#fff;text-shadow:0 0 12px #eab94d66}
+
+
+/* PREMIUM MUSIC PLAYER */
+.premium-player{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:16px;border:1px solid #6d5427;border-radius:15px;background:radial-gradient(ellipse at top left,#29200e,#090909 65%);box-shadow:0 10px 30px #0008}
+.player-cover{grid-row:span 2;min-height:84px;border:1px solid #9b7735;border-radius:12px;background:linear-gradient(145deg,#38280c,#090909);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eab94d}
+.player-cover span{font-size:38px;line-height:1.1}.player-cover small{font-size:7px;letter-spacing:1px}
+.player-meta{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}.player-meta small,.playlist-heading{font-size:10px;letter-spacing:2px;color:#eab94d;font-weight:800}.player-meta strong{font-size:15px;color:#fff;overflow-wrap:anywhere}
+.player-seek{grid-column:1/-1;width:100%;accent-color:#eab94d}
+.player-times{grid-column:1/-1;display:flex;justify-content:space-between;color:#aaa;font-size:11px;font-variant-numeric:tabular-nums;margin-top:-10px}
+.player-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:20px}
+.player-controls button,.song-play{border:1px solid #6c5428;background:#14110b;color:#eab94d;border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer}
+.player-controls .player-main-play{width:52px;height:52px;background:linear-gradient(135deg,#f0ca70,#8d5b13);color:#090909;border:0;font-weight:900;font-size:19px;box-shadow:0 0 18px #eab94d55}
+.playlist-heading{grid-column:1/-1;border-top:1px solid #3b301c;padding-top:12px}
+.song-list{grid-column:1/-1;display:grid;gap:7px;max-height:220px;overflow:auto}
+.song-row{display:flex;align-items:center;gap:10px;padding:7px 9px;border:1px solid #29231a;border-radius:9px;background:#080808;color:#ddd;font-size:13px}
+.song-row.active{border-color:#c69a43;background:#21190b;color:#f5d58e}
+.song-row .song-play{width:30px;height:30px;font-size:12px;flex:none}
+.song-row span{overflow-wrap:anywhere}
+.main-music-player{display:none}
+
+/* SMART PHOTO GALLERY */
+.photo-folder{border:1px solid #4a3b20;border-radius:12px;background:linear-gradient(110deg,#17120a,#080808);overflow:hidden}
+.folder-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:15px;border:0;background:transparent;color:#f0d28e;text-align:left;cursor:pointer}
+.folder-toggle span{font-weight:800;flex:1}.folder-toggle small{color:#aaa;font-size:11px}.folder-toggle b{font-size:19px;color:#eab94d}
+.photo-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;padding:0 12px 14px}
+.photo-folder-grid[hidden]{display:none}
+.photo-card{min-width:0;border:1px solid #332b1d;border-radius:9px;background:#090909;overflow:hidden}
+.photo-card .gallery-thumb{display:block;width:100%;height:125px;object-fit:cover;cursor:zoom-in;transition:transform .25s}
+.photo-card .gallery-thumb:active{transform:scale(.97)}
+.photo-card p{margin:7px;font-size:11px;color:#ddd;overflow-wrap:anywhere}
+.photo-viewer{z-index:100000;gap:12px}
+.photo-viewer-box{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px}
+.photo-viewer .photo-large{grid-column:2;grid-row:1;max-height:70vh}
+.photo-viewer .photo-title{grid-column:1/-1}
+.photo-viewer .photo-close{z-index:2;right:0;top:-42px}
+.photo-prev,.photo-next{width:40px;height:48px;border:1px solid #9c7838;border-radius:10px;background:#15110a;color:#eab94d;font-size:30px;cursor:pointer}
+.photo-prev{grid-column:1;grid-row:1}.photo-next{grid-column:3;grid-row:1}
+.photo-download{grid-column:1/-1;justify-self:center}
+@media(max-width:520px){.premium-player{padding:12px;grid-template-columns:70px 1fr}.player-cover{min-height:70px}.photo-folder-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 8px 10px}.photo-card .gallery-thumb{height:100px}.photo-viewer-box{grid-template-columns:32px minmax(0,1fr) 32px;gap:5px}.photo-prev,.photo-next{width:30px;height:42px}.photo-viewer .photo-large{max-height:65vh}}
