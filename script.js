@@ -22,8 +22,8 @@ const db = getFirestore(app);
     const viewer = document.getElementById("photo-viewer");
     if (!viewer) return;
     viewer.querySelector(".photo-large").src = p.url;
-    viewer.querySelector(".photo-large").alt = p.title || "Gallery photo";
-    viewer.querySelector(".photo-title").textContent = (p.title || "Gallery photo") + "  •  " + (viewerIndex + 1) + " / " + viewerPhotos.length;
+    viewer.querySelector(".photo-large").alt = p.title || "Photo";
+    viewer.querySelector(".photo-title").textContent = (p.title || "Photo") + "  •  " + (viewerIndex + 1) + " / " + viewerPhotos.length;
     const link = viewer.querySelector(".photo-download");
     link.href = p.url;
     link.setAttribute("download", (p.title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");
@@ -48,13 +48,6 @@ const db = getFirestore(app);
     viewer.classList.add("open");
   }
 
-  let allSearchableCards = [];
-  const search = document.getElementById("site-search");
-  function registerSearch(el, text) { allSearchableCards.push({el, text:(text || "").toLowerCase()}); }
-  search?.addEventListener("input", () => {
-    const term = search.value.trim().toLowerCase();
-    allSearchableCards.forEach(item => { item.el.hidden = !!term && !item.text.includes(term); });
-  });
 
   async function loadPublishedMedia() {
     const audioTarget = document.getElementById("public-audio");
@@ -66,7 +59,6 @@ const db = getFirestore(app);
       if (!firebaseConfig.apiKey || !firebaseConfig.projectId) throw new Error("Firebase config missing");
       const snap = await getDocs(query(collection(db,"media"),where("status","==","published")));
       targets.forEach(el=>el?.replaceChildren());
-      allSearchableCards=[];
       const items=snap.docs.map(d=>({id:d.id,...d.data()}));
       const songs=items.filter(x=>x.kind==="audio");
       if (!songs.length && audioTarget) audioTarget.textContent="No songs published yet.";
@@ -102,7 +94,7 @@ const db = getFirestore(app);
         player.addEventListener("loadedmetadata",()=>{duration.textContent=fmt(player.duration);});
         player.addEventListener("timeupdate",()=>{elapsed.textContent=fmt(player.currentTime);if(Number.isFinite(player.duration)&&player.duration>0)seek.value=String(Math.round(player.currentTime/player.duration*1000));});
         seek.addEventListener("input",()=>{if(Number.isFinite(player.duration)&&player.duration>0)player.currentTime=Number(seek.value)/1000*player.duration;});
-        songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.setAttribute("aria-label","Play "+(song.title||"song"));b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);registerSearch(row,song.title);});
+        songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.setAttribute("aria-label","Play "+(song.title||"song"));b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);});
         shell.append(cover,meta,seek,times,controls,listTitle,list,player);
         audioTarget.append(shell);
       }
@@ -113,7 +105,7 @@ const db = getFirestore(app);
         const card=document.createElement("article");card.className="public-media-card";
         const h=document.createElement("h3");h.textContent=item.title||"Untitled";
         const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=item.url;
-        card.append(h,v);target.append(card);registerSearch(card,item.title);
+        card.append(h,v);target.append(card);
       });
       if(videoTarget&&!videos.some(x=>x.videoCategory!=="short"))videoTarget.textContent="No official videos published yet.";
       if(shortsTarget&&!videos.some(x=>x.videoCategory==="short"))shortsTarget.textContent="No short videos published yet.";
@@ -134,13 +126,12 @@ const db = getFirestore(app);
             let rendered=false;
             toggle.addEventListener("click",()=>{
               const opening=grid.hidden;grid.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));arrow.textContent=opening?"−":"＋";
-              if(opening&&!rendered){folderItems.forEach(p=>{const card=document.createElement("article");card.className="photo-card";const img=document.createElement("img");img.className="gallery-thumb";img.alt=p.title||"Gallery photo";img.loading="lazy";img.src=p.url;img.addEventListener("click",()=>{viewerPhotos=folderItems.map(x=>({url:x.url,title:x.title||"Gallery photo"}));openPhotoViewer(p.url,p.title||"Gallery photo");});const caption=document.createElement("p");caption.textContent=p.title||"Photo";card.append(img,caption);grid.append(card);registerSearch(card,(folder+" "+p.title));});rendered=true;}
+              if(opening&&!rendered){folderItems.forEach(p=>{const card=document.createElement("article");card.className="photo-card";const img=document.createElement("img");img.className="gallery-thumb";img.alt=p.title||"Photo";img.loading="lazy";img.src=p.url;img.addEventListener("click",()=>{viewerPhotos=folderItems.map(x=>({url:x.url,title:x.title||"Photo"}));openPhotoViewer(p.url,p.title||"Photo");});const caption=document.createElement("p");caption.textContent=p.title||"Photo";card.append(img,caption);grid.append(card);});rendered=true;}
             });
-            section.append(toggle,grid);photoTarget.append(section);registerSearch(section,folder+" "+folderItems.map(p=>p.title).join(" "));
+            section.append(toggle,grid);photoTarget.append(section);
           });
         }
       }
-      if(search?.value){search.dispatchEvent(new Event("input"));}
     } catch(error) {
       console.warn("Media loading error:",error);
       targets.forEach(el=>{if(el)el.textContent="Media is temporarily unavailable. Please try again later.";});
