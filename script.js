@@ -22,6 +22,25 @@ import { firebaseConfig } from "./firebase-config.js";
     openWebsite(false);
   });
 
+  function openPhotoViewer(url, title) {
+    let viewer = document.getElementById("photo-viewer");
+    if (!viewer) {
+      viewer = document.createElement("div");
+      viewer.id = "photo-viewer";
+      viewer.className = "photo-viewer";
+      viewer.innerHTML = '<div class="photo-viewer-box"><button class="photo-close" type="button" aria-label="Close">×</button><img class="photo-large" alt=""><p class="photo-title"></p><a class="photo-download" download>DOWNLOAD PHOTO</a></div>';
+      document.body.append(viewer);
+      viewer.addEventListener("click", event => { if (event.target === viewer || event.target.closest(".photo-close")) viewer.classList.remove("open"); });
+    }
+    viewer.querySelector(".photo-large").src = url;
+    viewer.querySelector(".photo-large").alt = title;
+    viewer.querySelector(".photo-title").textContent = title;
+    const download = viewer.querySelector(".photo-download");
+    download.href = url;
+    download.setAttribute("download", (title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");
+    viewer.classList.add("open");
+  }
+
   // Load only published items. Drafts remain private in the admin panel.
   async function loadPublishedMedia() {
     const targets = {
@@ -56,7 +75,11 @@ import { firebaseConfig } from "./firebase-config.js";
         } else if (item.kind === "video") {
           media = document.createElement("video"); media.controls = true; media.preload = "metadata"; media.playsInline = true;
         } else {
-          media = document.createElement("img"); media.alt = item.title || "Gallery image"; media.loading = "lazy";
+          media = document.createElement("img");
+          media.className = "gallery-thumb";
+          media.alt = item.title || "Gallery image";
+          media.loading = "lazy";
+          media.addEventListener("click", () => openPhotoViewer(item.url, item.title || "Gallery image"));
         }
         media.src = item.url;
         card.append(heading, media);
