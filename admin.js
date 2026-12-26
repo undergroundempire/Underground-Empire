@@ -26,7 +26,7 @@ async function loadHomepageSettings(){
       "EVERY TRACK HAS A STORY. EVERY FRAME HAS A MOMENT.",
       "STAY ORIGINAL. KEEP THE FREQUENCY ALIVE.",
       "FROM THE SHADOWS TO THE SPOTLIGHT — THE SOUND GOES ON."
-    ]).join("\\n");
+    ]).join("\n");
     $("comingSoonText").value=data.comingSoonText||"New releases and announcements will appear here.";
     $("aboutText").value=data.aboutText||"Underground Empire — real music, real vibes, underground culture.";
   }catch(err){console.error(err);message("homepageMessage","Could not load homepage content. Check Firestore Rules.");}
@@ -36,7 +36,7 @@ $("homepageForm").addEventListener("submit",async e=>{
   const user=auth.currentUser;if(!user||user.uid!==ADMIN_UID)return message("homepageMessage","Admin login required.");
   const btn=$("saveHomepageBtn");btn.disabled=true;message("homepageMessage","Saving homepage sections…");
   try{
-    const signalMessages=$("signalMessages").value.split("\\n").map(x=>x.trim()).filter(Boolean);
+    const signalMessages=$("signalMessages").value.split("\n").map(x=>x.trim()).filter(Boolean);
     await setDoc(doc(db,"siteContent","homepage"),{
       signalMessages,
       comingSoonText:$("comingSoonText").value.trim(),
