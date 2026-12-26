@@ -43,10 +43,11 @@ src="intro.mp3"></audio>
 
 <section class="tiles">
   <a class="tile" href="#songs"><i>♫</i><span><small>THE SOUND</small><b>MUSIC</b></span><strong>›</strong></a>
-  <a class="tile" href="#photos"><i>▧</i><span><small>THE COLLECTION</small><b>PHOTO</b></span><strong>›</strong></a>
+  <button class="tile photo-tile" id="photos-toggle" type="button" aria-expanded="false" aria-controls="photos-panel"><i>▧</i><span><small>THE COLLECTION</small><b>PHOTO</b></span><strong>›</strong></button>
   <a class="tile" href="#shorts"><i>▣</i><span><small>QUICK WATCH</small><b>SHORTS</b></span><strong>›</strong></a>
   <a class="tile" href="#videos"><i>▶</i><span><small>WATCH</small><b>VIDEOS</b></span><strong>›</strong></a>
 </section>
+<div id="photos-panel" class="photo-panel" hidden><div id="public-photos" class="photo-folders"><p class="empty">Your photos will appear here.</p></div></div>
 
 <div class="content-grid">
   <section class="panel" id="songs">
@@ -69,12 +70,6 @@ src="intro.mp3"></audio>
   <div id="public-shorts" class="media-grid"><p class="empty">Short videos will appear here.</p></div>
 </section>
 
-<section class="panel section" id="photos">
-  <h2><em>PHOTOS</em></h2>
-  <div id="public-photos" class="photo-folders">
-    <p class="empty">Your photos will appear here.</p>
-  </div>
-</section>
 
 <section class="empire-signal" aria-labelledby="signal-title">
   <div class="signal-orbit" aria-hidden="true">♛</div>
