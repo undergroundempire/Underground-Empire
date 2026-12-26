@@ -1062,3 +1062,16 @@ footer a {
     animation:none!important;
   }
 }
+
+
+/* v46: expandable Empire Playlist */
+.empire-playlist{grid-column:1/-1;border-top:1px solid #4a391d;padding-top:12px;min-width:0}
+.playlist-heading{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #765a28;border-radius:11px;background:linear-gradient(100deg,#211807,#090909);color:#f2d28e;text-align:left;cursor:pointer}
+.playlist-heading span{font-size:13px;font-weight:900;letter-spacing:1.5px}
+.playlist-heading small{margin-left:auto;color:#b9a77f;font-size:10px;letter-spacing:1px}
+.playlist-heading b{font-size:22px;color:#eab94d;line-height:1}
+.playlist-heading:active{transform:scale(.99)}
+.song-list{padding-top:9px}
+.song-list[hidden]{display:none!important}
+.song-row{transition:background .2s,border-color .2s}
+.song-row.active{border-color:#eab94d;background:linear-gradient(100deg,#2a200d,#0b0b0b);box-shadow:inset 3px 0 #eab94d}
