@@ -10,56 +10,9 @@
 <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
-<div class="intro" id="intro">
-  <div class="intro-glow"></div>
-  <div class="intro-art crown-emoji" role="img" aria-label="Ornate royal gold crown with red jewels">
-    <svg viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="goldMain" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#fffde0"/><stop offset=".18" stop-color="#ffe77d"/><stop offset=".42" stop-color="#f7b92e"/><stop offset=".7" stop-color="#bd7410"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
-        <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbd0"/><stop offset=".5" stop-color="#d58a17"/><stop offset="1" stop-color="#70400c"/></linearGradient>
-        <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a90022"/><stop offset=".55" stop-color="#650018"/><stop offset="1" stop-color="#26000d"/></linearGradient>
-        <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0d0"/><stop offset=".3" stop-color="#ff405b"/><stop offset="1" stop-color="#690018"/></linearGradient>
-        <filter id="royalGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <ellipse cx="210" cy="278" rx="145" ry="13" fill="#e9a82d" opacity=".22"/>
-      <path d="M78 187 Q55 109 49 82 Q46 64 64 78 L123 135 Q151 68 188 39 Q210 20 232 39 Q269 69 297 135 L356 78 Q374 64 371 84 L342 187Z" fill="url(#velvet)" stroke="#7b0018" stroke-width="8"/>
-      <path d="M76 184 Q50 112 48 80 Q46 62 64 78 L123 135 188 39 Q210 18 232 39 L297 135 356 78 Q374 63 372 82 L344 184Z" fill="none" stroke="url(#goldMain)" stroke-width="17" stroke-linejoin="round" filter="url(#royalGlow)"/>
-      <path d="M91 177 Q210 204 329 177 L316 236 Q210 266 104 236Z" fill="url(#goldMain)" stroke="#70400c" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M103 188 Q210 215 317 188" fill="none" stroke="#fff6c0" stroke-width="7" stroke-linecap="round"/>
-      <path d="M112 226 Q210 250 308 226" fill="none" stroke="#9b5c0b" stroke-width="4" opacity=".8"/>
-      <g fill="url(#goldMain)" stroke="#70400c" stroke-width="7">
-        <circle cx="58" cy="73" r="17"/><circle cx="210" cy="31" r="19"/><circle cx="362" cy="73" r="17"/>
-        <circle cx="123" cy="132" r="10"/><circle cx="297" cy="132" r="10"/>
-      </g>
-      <g fill="url(#ruby)" stroke="#6b0018" stroke-width="5" stroke-linejoin="round">
-        <path d="M210 99 243 137 210 180 177 137Z"/>
-        <path d="M112 151 130 174 112 197 94 174Z"/>
-        <path d="M308 151 326 174 308 197 290 174Z"/>
-        <path d="M65 133 78 151 65 170 52 151Z"/>
-        <path d="M355 133 368 151 355 170 342 151Z"/>
-      </g>
-      <g fill="none" stroke="#fff1ad" stroke-width="5" stroke-linecap="round" opacity=".95">
-        <path d="M202 111 210 125 218 111"/><path d="M104 159 111 168"/><path d="M300 159 307 168"/>
-        <path d="M75 91 89 105"/><path d="M345 91 331 105"/>
-      </g>
-      <g fill="url(#goldMain)" stroke="#80500e" stroke-width="3">
-        <path d="M157 174q-17-28-35-5 16 0 20 17-18-8-27 9 27 6 42-21Z"/>
-        <path d="M263 174q17-28 35-5-16 0-20 17 18-8 27 9-27 6-42-21Z"/>
-        <path d="M179 203q-15-21-29-3 13 1 16 14-14-6-21 8 22 4 34-19Z"/>
-        <path d="M241 203q15-21 29-3-13 1-16 14 14-6 21 8-22 4-34-19Z"/>
-      </g>
-      <path d="M150 247 Q210 262 270 247" fill="none" stroke="#fff1ae" stroke-width="5" stroke-linecap="round"/>
-      <g fill="#fff2b2"><path d="M24 40l7 17 17 7-17 7-7 17-7-17-17-7 17-7Z"/><path d="M391 35l6 14 14 6-14 6-6 14-6-14-14-6 14-6Z"/></g>
-    </svg>
-  </div>
-  
-  <button id="enterBtn" class="enter-btn" type="button">
-    <span class="enter-label">ENTER</span>
-    <span class="enter-arrow">➜</span>
-  </button>
-
-  <button id="skipIntro" class="skip-btn" type="button">
-    SKIP INTRO <span>»</span>
+<div id="intro" style="position:fixed;inset:0;z-index:99999;background:#000!important;background-image:none!important;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <button id="enterBtn" type="button" style="display:flex;align-items:center;justify-content:center;gap:18px;width:min(62vw,250px);min-height:54px;padding:10px 18px;border:1px solid #eab94d;border-radius:50px;background:linear-gradient(110deg,#eab94d,#6d3908);color:#000;font-size:18px;font-weight:900;letter-spacing:3px;cursor:pointer;box-shadow:0 0 18px #eab94d88;">
+    <span>ENTER</span><span aria-hidden="true">➜</span>
   </button>
 </div>
 
