@@ -1,170 +1,25 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
 (() => {
-  const intro = document.getElementById("intro");
-  const audioIntro = document.getElementById("introAudio");
-  document.getElementById("enterBtn")?.addEventListener("click", () => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
+  const intro = $("#intro");
+  const introAudio = $("#introAudio");
+  function leaveIntro(playSound) {
     intro?.classList.add("hidden");
-    audioIntro?.play().catch(() => {});
+    if (playSound && introAudio) introAudio.play().catch(()=>{});
+  }
+  $("#enterBtn")?.addEventListener("click",()=>leaveIntro(true));
+  $("#skipIntro")?.addEventListener("click",()=>leaveIntro(false));
+  // Never trap visitors behind the intro if scripts or media fail.
+  window.setTimeout(()=>{if(intro && !intro.classList.contains("hidden")) leaveIntro(false);},12000);
+
+  const photoToggle=$("#photos-toggle"), photoPanel=$("#photos-panel");
+  photoToggle?.addEventListener("click",()=>{
+    const open=photoPanel.hidden; photoPanel.hidden=!open;
+    photoToggle.setAttribute("aria-expanded",String(open));
+    if(open) photoPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 
-  const photosToggle = document.getElementById("photos-toggle");
-  const photosPanel = document.getElementById("photos-panel");
-  photosToggle?.addEventListener("click", () => {
-    if (!photosPanel) return;
-    const opening = photosPanel.hidden;
-    photosPanel.hidden = !opening;
-    photosToggle.setAttribute("aria-expanded", String(opening));
-    const arrow = photosToggle.querySelector("strong");
-    if (arrow) arrow.textContent = opening ? "⌄" : "›";
-    if (opening) photosPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
-  });
-
-  let viewerPhotos = [];
-  let viewerIndex = 0;
-  function showViewerPhoto(index) {
-    if (!viewerPhotos.length) return;
-    viewerIndex = (index + viewerPhotos.length) % viewerPhotos.length;
-    const p = viewerPhotos[viewerIndex];
-    const viewer = document.getElementById("photo-viewer");
-    if (!viewer) return;
-    viewer.querySelector(".photo-large").src = p.url;
-    viewer.querySelector(".photo-large").alt = p.title || "Photo";
-    viewer.querySelector(".photo-title").textContent = (p.title || "Photo") + "  •  " + (viewerIndex + 1) + " / " + viewerPhotos.length;
-    const link = viewer.querySelector(".photo-download");
-    link.href = p.url;
-    link.setAttribute("download", (p.title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");
-  }
-
-  function openPhotoViewer(url, title) {
-    let viewer = document.getElementById("photo-viewer");
-    if (!viewer) {
-      viewer = document.createElement("div");
-      viewer.id = "photo-viewer";
-      viewer.className = "photo-viewer";
-      viewer.innerHTML = '<div class="photo-viewer-box"><button class="photo-close" type="button" aria-label="Close">×</button><button class="photo-prev" type="button" aria-label="Previous photo">‹</button><img class="photo-large" alt=""><button class="photo-next" type="button" aria-label="Next photo">›</button><p class="photo-title"></p><a class="photo-download" download>DOWNLOAD PHOTO</a></div>';
-      document.body.append(viewer);
-      viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest(".photo-close")) viewer.classList.remove("open"); });
-      viewer.querySelector(".photo-prev").addEventListener("click", () => showViewerPhoto(viewerIndex - 1));
-      viewer.querySelector(".photo-next").addEventListener("click", () => showViewerPhoto(viewerIndex + 1));
-    }
-    const existing = viewerPhotos.findIndex(p => p.url === url);
-    if (existing >= 0) viewerIndex = existing;
-    else { viewerPhotos = [{url,title}]; viewerIndex = 0; }
-    showViewerPhoto(viewerIndex);
-    viewer.classList.add("open");
-  }
-
-
-  async function loadPublishedMedia() {
-    const audioTarget = document.getElementById("public-audio");
-    const videoTarget = document.getElementById("public-videos");
-    const shortsTarget = document.getElementById("public-shorts");
-    const photoTarget = document.getElementById("public-photos");
-    const targets=[audioTarget,videoTarget,shortsTarget,photoTarget];
-    try {
-      if (!firebaseConfig.apiKey || !firebaseConfig.projectId) throw new Error("Firebase config missing");
-      const snap = await getDocs(query(collection(db,"media"),where("status","==","published")));
-      targets.forEach(el=>el?.replaceChildren());
-      const items=snap.docs.map(d=>({id:d.id,...d.data()}));
-      const songs=items.filter(x=>x.kind==="audio");
-      if (!songs.length && audioTarget) audioTarget.textContent="No songs published yet.";
-      if (songs.length && audioTarget) {
-        const player=document.createElement("audio"); player.preload="metadata"; player.className="main-music-player";
-        const shell=document.createElement("div"); shell.className="premium-player";
-        const cover=document.createElement("div"); cover.className="player-cover"; cover.innerHTML='<span>♬</span><small>UNDERGROUND EMPIRE</small>';
-        const meta=document.createElement("div"); meta.className="player-meta";
-        const eyebrow=document.createElement("small"); eyebrow.textContent="NOW PLAYING";
-        const now=document.createElement("strong"); now.textContent="Choose a track";
-        meta.append(eyebrow,now);
-        const seek=document.createElement("input"); seek.type="range";seek.min="0";seek.max="1000";seek.value="0";seek.className="player-seek";seek.setAttribute("aria-label","Song progress");
-        const times=document.createElement("div");times.className="player-times";
-        const elapsed=document.createElement("span");elapsed.textContent="0:00";
-        const duration=document.createElement("span");duration.textContent="0:00";times.append(elapsed,duration);
-        const controls=document.createElement("div");controls.className="player-controls";
-        const prev=document.createElement("button");prev.type="button";prev.textContent="|◀";prev.setAttribute("aria-label","Previous song");
-        const play=document.createElement("button");play.type="button";play.className="player-main-play";play.textContent="▶";play.setAttribute("aria-label","Play");
-        const next=document.createElement("button");next.type="button";next.textContent="▶|";next.setAttribute("aria-label","Next song");
-        controls.append(prev,play,next);
-        const playlistWrap=document.createElement("div");playlistWrap.className="empire-playlist";
-        const listTitle=document.createElement("button");listTitle.type="button";listTitle.className="playlist-heading";listTitle.setAttribute("aria-expanded","false");
-        const listLabel=document.createElement("span");listLabel.textContent="♛  EMPIRE PLAYLIST";
-        const listCount=document.createElement("small");listCount.textContent=songs.length+" TRACKS";
-        const listArrow=document.createElement("b");listArrow.textContent="＋";
-        listTitle.append(listLabel,listCount,listArrow);
-        const list=document.createElement("div");list.className="song-list";list.hidden=true;
-        listTitle.addEventListener("click",()=>{const open=list.hidden;list.hidden=!open;listTitle.setAttribute("aria-expanded",String(open));listArrow.textContent=open?"−":"＋";});
-        let current=-1;
-        const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
-        function syncRows(){list.querySelectorAll(".song-row").forEach((row,n)=>{row.classList.toggle("active",n===current);const b=row.querySelector("button");if(b)b.textContent=n===current&& !player.paused?"Ⅱ":"▶";});}
-        function playSong(i){if(!songs.length)return;current=(i+songs.length)%songs.length;player.src=songs[current].url;now.textContent=songs[current].title||"Untitled";player.play().then(()=>{play.textContent="Ⅱ";play.setAttribute("aria-label","Pause");syncRows();}).catch(()=>{play.textContent="▶";});syncRows();}
-        play.addEventListener("click",()=>{if(current<0){playSong(0);return;}if(player.paused){player.play().then(()=>{play.textContent="Ⅱ";syncRows();}).catch(()=>{});}else{player.pause();play.textContent="▶";syncRows();}});
-        prev.addEventListener("click",()=>playSong(current<=0?songs.length-1:current-1));
-        next.addEventListener("click",()=>playSong(current<0?0:(current+1)%songs.length));
-        player.addEventListener("ended",()=>playSong((current+1)%songs.length));
-        player.addEventListener("play",()=>{play.textContent="Ⅱ";play.setAttribute("aria-label","Pause");syncRows();});
-        player.addEventListener("pause",()=>{play.textContent="▶";play.setAttribute("aria-label","Play");syncRows();});
-        player.addEventListener("loadedmetadata",()=>{duration.textContent=fmt(player.duration);});
-        player.addEventListener("timeupdate",()=>{elapsed.textContent=fmt(player.currentTime);if(Number.isFinite(player.duration)&&player.duration>0)seek.value=String(Math.round(player.currentTime/player.duration*1000));});
-        seek.addEventListener("input",()=>{if(Number.isFinite(player.duration)&&player.duration>0)player.currentTime=Number(seek.value)/1000*player.duration;});
-        songs.forEach((song,i)=>{const row=document.createElement("div");row.className="song-row";const b=document.createElement("button");b.type="button";b.className="song-play";b.textContent="▶";b.setAttribute("aria-label","Play "+(song.title||"song"));b.addEventListener("click",()=>playSong(i));const name=document.createElement("span");name.textContent=song.title||"Untitled";row.append(b,name);list.append(row);});
-        playlistWrap.append(listTitle,list);
-        shell.append(cover,meta,seek,times,controls,playlistWrap,player);
-        audioTarget.append(shell);
-      }
-      const shorts=items.filter(x=>x.kind==="short");
-      shorts.forEach(item=>{
-        const target=shortsTarget;if(!target)return;
-        const card=document.createElement("article");card.className="public-media-card";
-        const h=document.createElement("h3");h.textContent=item.title||"Untitled";
-        const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=item.url;
-        card.append(h,v);target.append(card);
-      });
-      if(shortsTarget&&!shorts.length)shortsTarget.textContent="No shorts published yet.";
-      const videos=items.filter(x=>x.kind==="video");
-      videos.forEach(item=>{
-        const target=videoTarget;if(!target)return;
-        const card=document.createElement("article");card.className="public-media-card";
-        const h=document.createElement("h3");h.textContent=item.title||"Untitled";
-        const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=item.url;
-        card.append(h,v);target.append(card);
-      });
-      if(videoTarget&&!videos.length)videoTarget.textContent="No official videos published yet.";
-
-      const photos=items.filter(x=>x.kind==="photo");
-      if(photoTarget){
-        if(!photos.length){photoTarget.textContent="No photos published yet.";}
-        else {
-          const groups=new Map();
-          photos.forEach(p=>{const rawFolder=(p.folder||"Photos").trim()||"Photos";const folder=rawFolder==="Gallery"?"Photos":rawFolder;if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push(p);});
-          [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([folder,folderItems])=>{
-            const section=document.createElement("section");section.className="photo-folder";
-            const toggle=document.createElement("button");toggle.type="button";toggle.className="folder-toggle";toggle.setAttribute("aria-expanded","false");
-            const label=document.createElement("span");label.textContent="📁 "+folder;
-            const count=document.createElement("small");count.textContent=folderItems.length+" photo"+(folderItems.length===1?"":"s");
-            const arrow=document.createElement("b");arrow.textContent="＋";toggle.append(label,count,arrow);
-            const grid=document.createElement("div");grid.className="photo-folder-grid";grid.hidden=true;
-            let rendered=false;
-            toggle.addEventListener("click",()=>{
-              const opening=grid.hidden;grid.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));arrow.textContent=opening?"−":"＋";
-              if(opening&&!rendered){folderItems.forEach(p=>{const card=document.createElement("article");card.className="photo-card";const img=document.createElement("img");img.className="gallery-thumb";img.alt=p.title||"Photo";img.loading="lazy";img.src=p.url;img.addEventListener("click",()=>{viewerPhotos=folderItems.map(x=>({url:x.url,title:x.title||"Photo"}));openPhotoViewer(p.url,p.title||"Photo");});const caption=document.createElement("p");caption.textContent=p.title||"Photo";card.append(img,caption);grid.append(card);});rendered=true;}
-            });
-            section.append(toggle,grid);photoTarget.append(section);
-          });
-        }
-      }
-    } catch(error) {
-      console.warn("Media loading error:",error);
-      targets.forEach(el=>{if(el)el.textContent="Media is temporarily unavailable. Please try again later.";});
-    }
-  }
-  // Daily Empire Signal: a rotating set of original messages with copy support.
-  let empireMessages = [
+  const messages=[
     "REAL MUSIC. REAL VIBES. NO LIMITS.",
     "BUILT FROM THE UNDERGROUND. MADE TO BE HEARD.",
     "NO SHORTCUTS. JUST SOUND, VISION AND CULTURE.",
@@ -173,46 +28,112 @@ const db = getFirestore(app);
     "STAY ORIGINAL. KEEP THE FREQUENCY ALIVE.",
     "FROM THE SHADOWS TO THE SPOTLIGHT — THE SOUND GOES ON."
   ];
-  const quoteNode = document.getElementById("empire-quote");
-  const nextSignal = document.getElementById("signal-next");
-  const copySignal = document.getElementById("signal-copy");
-  const signalFeedback = document.getElementById("signal-feedback");
-  let signalIndex = Math.floor(Date.now() / 86400000) % empireMessages.length;
-  function showEmpireSignal() {
-    if (quoteNode) quoteNode.textContent = empireMessages[signalIndex];
-  }
-  nextSignal?.addEventListener("click", () => {
-    signalIndex = (signalIndex + 1) % empireMessages.length;
-    showEmpireSignal();
-    if (signalFeedback) signalFeedback.textContent = "Signal changed.";
+  let signalIndex=Math.floor(Date.now()/86400000)%messages.length;
+  const quote=$("#empire-quote"), feedback=$("#signal-feedback");
+  function showSignal(){if(quote)quote.textContent=messages[signalIndex];}
+  $("#signal-next")?.addEventListener("click",()=>{signalIndex=(signalIndex+1)%messages.length;showSignal();if(feedback)feedback.textContent="Signal changed.";});
+  $("#signal-copy")?.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(quote?.textContent||"");if(feedback)feedback.textContent="Message copied.";}
+    catch(e){if(feedback)feedback.textContent="Copy is unavailable in this browser.";}
   });
-  copySignal?.addEventListener("click", async () => {
-    const message = quoteNode?.textContent || "";
-    try {
-      await navigator.clipboard.writeText(message);
-      if (signalFeedback) signalFeedback.textContent = "Message copied.";
-    } catch {
-      if (signalFeedback) signalFeedback.textContent = "Select and copy the message above.";
-    }
-  });
-  showEmpireSignal();
-  async function loadHomepageContent(){
-    try{
-      const snap=await getDoc(doc(db,"siteContent","homepage"));
-      if(!snap.exists())return;
-      const data=snap.data();
-      if(Array.isArray(data.signalMessages)&&data.signalMessages.length){
-        empireMessages=data.signalMessages;
-        signalIndex=Math.floor(Date.now()/86400000)%empireMessages.length;
-        showEmpireSignal();
-      }
-      const coming=document.querySelector("#upcoming p");
-      const about=document.querySelector("#about p");
-      if(coming&&typeof data.comingSoonText==="string")coming.textContent=data.comingSoonText;
-      if(about&&typeof data.aboutText==="string")about.textContent=data.aboutText;
-    }catch(error){console.warn("Homepage content unavailable:",error);}
-  }
-  loadHomepageContent();
+  showSignal();
 
-  loadPublishedMedia();
+  function showEmpty(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
+  function create(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  let photoItems=[],photoIndex=0;
+  function openPhoto(index){
+    if(!photoItems.length)return;photoIndex=(index+photoItems.length)%photoItems.length;
+    let viewer=$("#photo-viewer");
+    if(!viewer){
+      viewer=create("div","photo-viewer");viewer.id="photo-viewer";
+      const box=create("div","photo-viewer-box");
+      const close=create("button","photo-close","×");close.type="button";
+      const img=create("img","photo-large");img.alt="Empire photo";
+      const title=create("p","photo-title");
+      const prev=create("button","photo-prev","‹");prev.type="button";
+      const next=create("button","photo-next","›");next.type="button";
+      const download=create("a","photo-download","DOWNLOAD PHOTO");download.download="photo.jpg";
+      box.append(close,img,prev,next,title,download);viewer.append(box);document.body.append(viewer);
+      close.addEventListener("click",()=>viewer.classList.remove("open"));
+      prev.addEventListener("click",()=>openPhoto(photoIndex-1));next.addEventListener("click",()=>openPhoto(photoIndex+1));
+      viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.classList.remove("open");});
+    }
+    const p=photoItems[photoIndex];$(".photo-large",viewer).src=p.url;
+    $(".photo-title",viewer).textContent=(p.title||"Photo")+" · "+(photoIndex+1)+" / "+photoItems.length;
+    const dl=$(".photo-download",viewer);dl.href=p.url;dl.download=(p.title||"photo").replace(/[^a-z0-9-_]/gi,"_")+".jpg";
+    viewer.classList.add("open");
+  }
+  function renderPhotos(items){
+    const root=$("#public-photos");if(!root)return;root.replaceChildren();
+    if(!items.length){root.textContent="Photos will appear here when published.";return;}
+    const groups=new Map();
+    items.forEach(p=>{let folder=(p.folder||"Photos").trim()||"Photos";if(folder==="Gallery")folder="Photos";if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push(p);});
+    [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([folder,photos])=>{
+      const section=create("section","photo-folder"),toggle=create("button","folder-toggle"),label=create("span",null,"📁 "+folder),count=create("small",null,photos.length+" PHOTOS"),arrow=create("b",null,"＋"),grid=create("div","photo-folder-grid");
+      toggle.type="button";toggle.setAttribute("aria-expanded","false");toggle.append(label,count,arrow);grid.hidden=true;
+      toggle.addEventListener("click",()=>{const open=grid.hidden;grid.hidden=!open;toggle.setAttribute("aria-expanded",String(open));arrow.textContent=open?"−":"＋";});
+      photos.forEach(p=>{const card=create("article","photo-card"),img=create("img");img.src=p.url;img.alt=p.title||"Photo";img.loading="lazy";img.addEventListener("click",()=>{photoItems=photos;openPhoto(photos.indexOf(p));});card.append(img,create("p",null,p.title||"Photo"));grid.append(card);});
+      section.append(toggle,grid);root.append(section);
+    });
+  }
+  function renderVideos(id,items,emptyText){
+    const root=$("#"+id);if(!root)return;root.replaceChildren();
+    if(!items.length){root.textContent=emptyText;return;}
+    items.forEach(item=>{const card=create("article","public-media-card"),title=create("h3",null,item.title||"Untitled"),video=create("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.src=item.url;card.append(title,video);root.append(card);});
+  }
+  function renderSongs(items){
+    const root=$("#public-audio");if(!root)return;root.replaceChildren();
+    if(!items.length){root.textContent="New music coming soon.";return;}
+    const shell=create("div","premium-player"),cover=create("div","player-cover"),meta=create("div","player-meta"),eyebrow=create("small",null,"NOW PLAYING"),now=create("strong",null,"Choose a track"),player=create("audio");cover.innerHTML="<span>♬</span><small>UNDERGROUND EMPIRE</small>";meta.append(eyebrow,now);
+    const seek=create("input","player-seek");seek.type="range";seek.min="0";seek.max="1000";seek.value="0";seek.setAttribute("aria-label","Song progress");
+    const times=create("div","player-times"),elapsed=create("span",null,"0:00"),duration=create("span",null,"0:00");times.append(elapsed,duration);
+    const controls=create("div","player-controls"),prev=create("button",null,"|◀"),play=create("button","player-main-play","▶"),next=create("button",null,"▶|");[prev,play,next].forEach(b=>b.type="button");controls.append(prev,play,next);
+    const playlist=create("div","empire-playlist"),heading=create("button","playlist-heading"),label=create("span",null,"♛ EMPIRE PLAYLIST"),count=create("small",null,items.length+" TRACKS"),arrow=create("b",null,"＋"),list=create("div","song-list");heading.type="button";heading.setAttribute("aria-expanded","false");heading.append(label,count,arrow);list.hidden=true;heading.addEventListener("click",()=>{list.hidden=!list.hidden;heading.setAttribute("aria-expanded",String(!list.hidden));arrow.textContent=list.hidden?"＋":"−";});
+    let current=-1;const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
+    function sync(){list.querySelectorAll(".song-row").forEach((r,i)=>{r.classList.toggle("active",i===current);$(".song-play",r).textContent=i===current&&!player.paused?"Ⅱ":"▶";});}
+    function playSong(i){current=(i+items.length)%items.length;player.src=items[current].url;now.textContent=items[current].title||"Untitled";player.play().catch(()=>{});sync();}
+    items.forEach((item,i)=>{const row=create("div","song-row"),b=create("button","song-play","▶");b.type="button";b.addEventListener("click",()=>playSong(i));row.append(b,create("span",null,item.title||"Untitled"));list.append(row);});
+    play.addEventListener("click",()=>{if(current<0){playSong(0);return;}if(player.paused)player.play().catch(()=>{});else player.pause();});
+    prev.addEventListener("click",()=>playSong(current<=0?items.length-1:current-1));next.addEventListener("click",()=>playSong(current<0?0:(current+1)%items.length));
+    player.addEventListener("ended",()=>playSong((current+1)%items.length));player.addEventListener("play",()=>{play.textContent="Ⅱ";sync();});player.addEventListener("pause",()=>{play.textContent="▶";sync();});
+    player.addEventListener("loadedmetadata",()=>duration.textContent=fmt(player.duration));player.addEventListener("timeupdate",()=>{elapsed.textContent=fmt(player.currentTime);if(player.duration>0)seek.value=String(Math.round(player.currentTime/player.duration*1000));});
+    seek.addEventListener("input",()=>{if(player.duration>0)player.currentTime=Number(seek.value)/1000*player.duration;});
+    playlist.append(heading,list);shell.append(cover,meta,seek,times,controls,playlist,player);root.append(shell);
+  }
+
+  // Core page is plain HTML/CSS and remains visible even if Firebase is unavailable.
+  async function loadFirebaseMedia(){
+    try{
+      const [{initializeApp,getApps},{getFirestore,collection,getDocs,query,where,doc,getDoc},{firebaseConfig}]=await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"),
+        import("./firebase-config.js")
+      ]);
+      const app=getApps().find(a=>a.name==="[DEFAULT]")||initializeApp(firebaseConfig);
+      const db=getFirestore(app);
+      const snap=await getDocs(query(collection(db,"media"),where("status","==","published")));
+      const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderSongs(items.filter(x=>x.kind==="audio"));
+      renderVideos("public-shorts",items.filter(x=>x.kind==="short"),"New shorts coming soon.");
+      renderVideos("public-videos",items.filter(x=>x.kind==="video"),"Official videos coming soon.");
+      renderPhotos(items.filter(x=>x.kind==="photo"));
+      try{
+        const home=await getDoc(doc(db,"siteContent","homepage"));
+        if(home.exists()){
+          const data=home.data();
+          if(Array.isArray(data.signalMessages)&&data.signalMessages.length){messages.splice(0,messages.length,...data.signalMessages);signalIndex=Math.floor(Date.now()/86400000)%messages.length;showSignal();}
+          const coming=$("#upcoming p:not(.eyebrow)"),about=$("#about p:not(.eyebrow)");
+          if(coming&&typeof data.comingSoonText==="string")coming.textContent=data.comingSoonText;
+          if(about&&typeof data.aboutText==="string")about.textContent=data.aboutText;
+        }
+      }catch(e){console.warn("Homepage settings unavailable",e);}
+    }catch(error){
+      console.warn("Published media could not load; static homepage remains available.",error);
+      showEmpty("public-audio","Music library is temporarily unavailable.");
+      showEmpty("public-shorts","Shorts library is temporarily unavailable.");
+      showEmpty("public-videos","Video library is temporarily unavailable.");
+      showEmpty("public-photos","Photo library is temporarily unavailable.");
+    }
+  }
+  loadFirebaseMedia();
 })();
