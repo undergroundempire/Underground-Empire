@@ -814,3 +814,26 @@ footer a {
   .intro { background-size: 100% 100% !important; background-position: center !important; }
   .intro .enter-btn { top: 78% !important; }
 }
+
+
+/* CLEAN INTRO: ONLY ENTER BUTTON */
+.intro {
+  background: #000 !important;
+  background-image: none !important;
+}
+.intro .intro-glow,
+.intro .intro-art,
+.intro .skip-btn {
+  display: none !important;
+}
+.intro .enter-btn {
+  display: flex !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  position: absolute !important;
+  margin: 0 !important;
+}
+.intro .enter-btn:hover {
+  transform: translate(-50%, -50%) scale(1.04) !important;
+}
