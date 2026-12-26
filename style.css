@@ -963,3 +963,16 @@ footer a {
 /* v41: PHOTO tile text stays white */
 .photo-tile,.photo-tile span,.photo-tile b,.photo-tile small{color:#fff}
 .photo-tile i,.photo-tile>strong{color:var(--gold)}
+
+
+/* v44: center Coming Soon and About The Empire sections */
+#upcoming,
+#about {
+  text-align: center;
+}
+#upcoming h2,
+#about h2,
+#upcoming p,
+#about p {
+  text-align: center;
+}
