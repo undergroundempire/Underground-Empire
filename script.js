@@ -38,7 +38,23 @@ const db = getFirestore(app);
   }
   setupVisitorCounter();
 
-  let viewerPhotos = [];\n  let viewerIndex = 0;\n  function showViewerPhoto(index) {\n    if (!viewerPhotos.length) return;\n    viewerIndex = (index + viewerPhotos.length) % viewerPhotos.length;\n    const p = viewerPhotos[viewerIndex];\n    const viewer = document.getElementById("photo-viewer");\n    if (!viewer) return;\n    viewer.querySelector(".photo-large").src = p.url;\n    viewer.querySelector(".photo-large").alt = p.title || "Gallery photo";\n    viewer.querySelector(".photo-title").textContent = (p.title || "Gallery photo") + "  •  " + (viewerIndex + 1) + " / " + viewerPhotos.length;\n    const link = viewer.querySelector(".photo-download");\n    link.href = p.url;\n    link.setAttribute("download", (p.title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");\n  }\n\n  function openPhotoViewer(url, title) {
+  let viewerPhotos = [];
+  let viewerIndex = 0;
+  function showViewerPhoto(index) {
+    if (!viewerPhotos.length) return;
+    viewerIndex = (index + viewerPhotos.length) % viewerPhotos.length;
+    const p = viewerPhotos[viewerIndex];
+    const viewer = document.getElementById("photo-viewer");
+    if (!viewer) return;
+    viewer.querySelector(".photo-large").src = p.url;
+    viewer.querySelector(".photo-large").alt = p.title || "Gallery photo";
+    viewer.querySelector(".photo-title").textContent = (p.title || "Gallery photo") + "  •  " + (viewerIndex + 1) + " / " + viewerPhotos.length;
+    const link = viewer.querySelector(".photo-download");
+    link.href = p.url;
+    link.setAttribute("download", (p.title || "photo").replace(/[^a-z0-9-_]/gi, "_") + ".jpg");
+  }
+
+  function openPhotoViewer(url, title) {
     let viewer = document.getElementById("photo-viewer");
     if (!viewer) {
       viewer = document.createElement("div");
@@ -46,7 +62,9 @@ const db = getFirestore(app);
       viewer.className = "photo-viewer";
       viewer.innerHTML = '<div class="photo-viewer-box"><button class="photo-close" type="button" aria-label="Close">×</button><button class="photo-prev" type="button" aria-label="Previous photo">‹</button><img class="photo-large" alt=""><button class="photo-next" type="button" aria-label="Next photo">›</button><p class="photo-title"></p><a class="photo-download" download>DOWNLOAD PHOTO</a></div>';
       document.body.append(viewer);
-      viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest(".photo-close")) viewer.classList.remove("open"); });\n      viewer.querySelector(".photo-prev").addEventListener("click", () => showViewerPhoto(viewerIndex - 1));\n      viewer.querySelector(".photo-next").addEventListener("click", () => showViewerPhoto(viewerIndex + 1));
+      viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest(".photo-close")) viewer.classList.remove("open"); });
+      viewer.querySelector(".photo-prev").addEventListener("click", () => showViewerPhoto(viewerIndex - 1));
+      viewer.querySelector(".photo-next").addEventListener("click", () => showViewerPhoto(viewerIndex + 1));
     }
     const existing = viewerPhotos.findIndex(p => p.url === url);
     if (existing >= 0) viewerIndex = existing;
