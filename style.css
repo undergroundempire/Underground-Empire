@@ -728,6 +728,42 @@ footer a {
 }
 
 
-/* INLINE SVG CROWN: static, self-contained, no image file required */
-.intro .crown-emoji { display:flex !important; align-items:center; justify-content:center; width:min(78vw,260px) !important; height:190px !important; margin:0 auto 18px !important; filter:drop-shadow(0 0 18px rgba(234,185,77,.8)); animation:none !important; }
-.intro .crown-emoji svg { display:block !important; width:100% !important; height:100% !important; overflow:visible; }
+/* BIG CENTERED CROWN DIRECTLY ABOVE ENTER */
+.intro .crown-emoji {
+  order: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: min(88vw, 360px) !important;
+  height: 280px !important;
+  margin: 0 auto 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  left: auto !important;
+  transform: none !important;
+  filter: drop-shadow(0 0 22px rgba(234,185,77,.9)) !important;
+  animation: none !important;
+}
+.intro .crown-emoji svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+.intro .enter-btn {
+  order: 2 !important;
+  align-self: center !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 520px) {
+  .intro .crown-emoji {
+    width: min(94vw, 340px) !important;
+    height: 255px !important;
+    margin-bottom: 0 !important;
+  }
+  .intro .enter-btn {
+    width: min(68vw, 250px) !important;
+  }
+}
