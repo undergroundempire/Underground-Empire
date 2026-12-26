@@ -976,3 +976,89 @@ footer a {
 #about p {
   text-align: center;
 }
+
+
+/* v45: animated Underground Empire tagline + Coming Soon spotlight */
+.hero .tagline{
+  position:relative;
+  display:table;
+  max-width:100%;
+  margin:35px auto 0;
+  padding:0 8px 12px;
+  color:#f5d58e;
+  text-shadow:0 0 8px #eab94d66;
+  animation:ueTaglineGlow 3.2s ease-in-out infinite;
+}
+.hero .tagline::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:2px;
+  border-radius:5px;
+  background:linear-gradient(90deg,transparent,#eab94d 25%,#fff2c5 50%,#eab94d 75%,transparent);
+  background-size:200% 100%;
+  animation:ueTaglineLine 3s linear infinite;
+}
+#upcoming{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid #8a682d;
+  background:radial-gradient(ellipse at 50% 0%,#2a200e 0%,#0b0b0b 68%);
+  box-shadow:0 0 0 1px #eab94d12,0 8px 28px #0009;
+  animation:ueComingBorder 4s ease-in-out infinite;
+}
+#upcoming::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-80%;
+  left:-35%;
+  width:70%;
+  height:260%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,#eab94d12,transparent);
+  transform:rotate(22deg);
+  animation:ueComingSweep 6s ease-in-out infinite;
+}
+#upcoming h2{
+  color:#fff;
+  letter-spacing:2px;
+  text-shadow:0 0 10px #eab94d66;
+  animation:ueComingTitle 2.8s ease-in-out infinite;
+}
+#upcoming h2 em{
+  color:#eab94d;
+  text-shadow:0 0 8px #eab94d,0 0 22px #eab94d88;
+}
+#upcoming p{
+  color:#d4c7a8;
+}
+@keyframes ueTaglineGlow{
+  0%,100%{text-shadow:0 0 5px #eab94d44}
+  50%{text-shadow:0 0 10px #eab94d,0 0 22px #eab94d66}
+}
+@keyframes ueTaglineLine{
+  from{background-position:100% 0}
+  to{background-position:-100% 0}
+}
+@keyframes ueComingBorder{
+  0%,100%{border-color:#705326;box-shadow:0 0 0 1px #eab94d10,0 8px 28px #0009}
+  50%{border-color:#eab94d;box-shadow:0 0 18px #eab94d2b,0 8px 28px #0009}
+}
+@keyframes ueComingSweep{
+  0%,20%{left:-80%;opacity:0}
+  45%{opacity:1}
+  75%,100%{left:120%;opacity:0}
+}
+@keyframes ueComingTitle{
+  0%,100%{text-shadow:0 0 5px #eab94d33}
+  50%{text-shadow:0 0 13px #eab94d99}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .tagline,.hero .tagline::after,#upcoming,#upcoming::before,#upcoming h2{
+    animation:none!important;
+  }
+}
