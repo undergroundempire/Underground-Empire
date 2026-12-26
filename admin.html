@@ -41,6 +41,17 @@
         </form>
         <p id="uploadMessage" class="message" role="status"></p>
       </section>
+      <section class="panel" id="homepageEditor">
+        <h2>Homepage sections</h2>
+        <p class="hint">Yahan se homepage ke text sections update kar sakte ho. Save karne ke baad public page par changes dikhengi.</p>
+        <form id="homepageForm">
+          <label>Empire Signal messages (har line par ek message)<textarea id="signalMessages" rows="6" placeholder="One message per line"></textarea></label>
+          <label>Coming Soon text<textarea id="comingSoonText" rows="3" placeholder="Coming soon announcement"></textarea></label>
+          <label>About The Empire text<textarea id="aboutText" rows="3" placeholder="About Underground Empire"></textarea></label>
+          <button class="primary" type="submit" id="saveHomepageBtn">SAVE HOMEPAGE SECTIONS</button>
+        </form>
+        <p id="homepageMessage" class="message" role="status"></p>
+      </section>
       <section class="panel">
         <div class="heading"><h2>Drafts & published media</h2><button id="refreshBtn" class="secondary" type="button">Refresh</button></div>
         <div id="mediaList" class="media-list"><p>Loading media…</p></div>
