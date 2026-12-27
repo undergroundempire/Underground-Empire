@@ -52,7 +52,7 @@
   function startPublicMedia() {
     if (publicMediaStarted) return;
     publicMediaStarted = true;
-    import("./public-media.js?v=3").catch((error) => {
+    import("./public-media.js?v=4").catch((error) => {
       console.error("Public media module could not start", error);
       ["public-audio", "public-shorts", "public-videos", "public-photos"].forEach((id) => {
         const node = document.getElementById(id);
