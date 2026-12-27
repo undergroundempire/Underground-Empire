@@ -43,3 +43,20 @@
     0 0 42px rgba(220, 0, 45, .34),
     inset 0 0 25px rgba(210, 0, 40, .3);
 }
+
+/* Rounded navigation cards and tighter mobile hero-to-menu spacing */
+.feature-tile { border-radius:16px; overflow:hidden; }
+.photo-panel,.premium-player,.public-media-card,.info-panel { border-radius:14px; }
+@media (max-width:760px) {
+ .hero { min-height:330px; }
+ .hero-content { padding:28px 14px; }
+ .hero h1 { font-size:clamp(32px,8.5vw,48px); margin:9px 0; }
+ .hero-crown { font-size:30px; }
+ .hero-tagline { margin-top:12px; }
+ .hero-rule { margin:10px 0 0; }
+ .explore.section-wrap { padding-top:14px; padding-bottom:26px; width:calc(100% - 24px); }
+ .tile-grid { gap:10px; }
+ .feature-tile { min-height:128px; padding:14px; border-radius:15px; }
+ .feature-tile strong { font-size:17px; }
+ .tile-arrow { right:13px; bottom:13px; }
+}
