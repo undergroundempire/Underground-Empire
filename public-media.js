@@ -9,7 +9,7 @@ const app = initializeApp(firebaseConfig, "public-media");
 const db = getFirestore(app);
 const containers = { photo: "public-photos", audio: "public-audio", video: "public-videos", short: "public-shorts" };
 
-function cardFor(item) {
+function downloadLink(url, filename, label = "↓ Download") {\n  const link = document.createElement("a");\n  link.className = "ue-download"; link.href = url; link.download = filename || "underground-empire-media"; link.target = "_blank"; link.rel = "noopener"; link.textContent = label;\n  link.setAttribute("aria-label", label); return link;\n}\nfunction safeName(value) { return String(value || "underground-empire").replace(/[^a-z0-9._-]+/gi, "-").replace(/^-+|-+$/g, ""); }\nfunction cardFor(item) {
   const card = document.createElement("article"); card.className = "ue-media-card";
   const title = document.createElement("h3"); title.textContent = item.title || "Untitled"; card.append(title);
   let media;
@@ -31,7 +31,7 @@ function buildMusicPlayer(root, tracks) {
   meta.append(eyebrow,title,artist); top.append(cover,meta);
   const audio = document.createElement("audio"); audio.className = "ue-audio"; audio.preload = "none"; audio.controls = true;
   const listTitle = document.createElement("div"); listTitle.className = "ue-playlist-title"; listTitle.textContent = "SONG PLAYLIST  •  SWIPE TO EXPLORE";
-  const list = document.createElement("div"); list.className = "ue-track-slider";
+  const list = document.createElement("div"); list.className = "ue-track-slider";\n  const currentDownload = downloadLink(tracks[0].url, safeName(tracks[0].title) + ".mp3", "↓ Download song");
   let current = 0;
   function selectTrack(i, autoplay) {
     current = (i + tracks.length) % tracks.length;
@@ -62,7 +62,7 @@ async function render() {
   try {
     const snap = await getDocs(query(collection(db, "media"), where("status", "==", "published")));
     const items = snap.docs.map(d => d.data());
-    for (const [kind, id] of Object.entries(containers)) {
+    const photoItems = items.filter(x => x.kind === "photo").sort((a,b) => (b.publishedAt?.seconds || 0) - (a.publishedAt?.seconds || 0));\n    renderKashmirSlideshow(photoItems);\n    for (const [kind, id] of Object.entries(containers)) {
       const root = document.getElementById(id); if (!root) continue;
       const subset = items.filter(x => x.kind === kind).sort((a,b) => (b.publishedAt?.seconds || 0) - (a.publishedAt?.seconds || 0));
       if (kind === "audio") { buildMusicPlayer(root, subset); continue; }
@@ -79,3 +79,25 @@ async function render() {
   }
 }
 render();
+
+function renderKashmirSlideshow(photos) {
+  const root = document.getElementById("kashmir-slides"), caption = document.getElementById("kashmir-caption");
+  if (!root || !caption) return;
+  root.replaceChildren();
+  if (!photos.length) { root.textContent = "Kashmir photos will appear here after the admin uploads and publishes them."; return; }
+  let current = 0;
+  const slides = photos.map((item, index) => {
+    const img = document.createElement("img"); img.className = "kashmir-slide" + (index === 0 ? " active" : "");
+    img.src = item.url; img.alt = item.title || "Kashmir photo"; img.loading = index === 0 ? "eager" : "lazy";
+    root.append(img); return img;
+  });
+  const show = index => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+    const item = photos[current]; caption.textContent = (item.title || "Kashmir") + (item.folder ? " · " + item.folder : " · Kashmir photo collection");
+  };
+  document.getElementById("kashmir-prev")?.addEventListener("click", () => show(current - 1));
+  document.getElementById("kashmir-next")?.addEventListener("click", () => show(current + 1));
+  if (slides.length > 1) window.setInterval(() => show(current + 1), 5000);
+  show(0);
+}
