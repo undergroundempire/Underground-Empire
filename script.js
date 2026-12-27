@@ -4,7 +4,7 @@
   const intro = $("#intro");
   const audio = $("#introAudio");
   function closeIntro(sound) {
-    if (intro) intro.classList.add("hidden");
+    if (intro) intro.classList.add("hidden");\n    window.setTimeout(() => document.querySelector(".hero-artists")?.classList.add("type-start"), 650);
     if (sound && audio) audio.play().catch(() => {});
   }
   $("#enterBtn")?.addEventListener("click", () => closeIntro(true));
