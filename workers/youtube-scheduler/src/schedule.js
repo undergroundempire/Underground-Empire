@@ -11,8 +11,8 @@ export function indiaDateTimeToIso(date, time) {
   }
   const value = new Date(`${date}T${time}:00+05:30`);
   if (Number.isNaN(value.getTime()) ||
-      value.toISOString().slice(0, 16) !==
-        new Date(`${date}T${time}:00+05:30`).toISOString().slice(0, 16)) {
+      new Date(value.getTime() + 330 * 60_000).toISOString().slice(0, 16) !==
+        `${date}T${time}`) {
     throw new TypeError("Invalid date or time.");
   }
   return value.toISOString();
