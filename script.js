@@ -11,13 +11,41 @@
   $("#skipIntro")?.addEventListener("click", () => closeIntro(false));
   window.setTimeout(() => closeIntro(false), 7000);
 
-  const toggle = $("#photos-toggle");
-  const panel = $("#photos-panel");
-  toggle?.addEventListener("click", () => {
+  // Media stays completely hidden until its matching category is tapped.
+  let publicMediaStarted = false;
+  function startPublicMedia() {
+    if (publicMediaStarted) return;
+    publicMediaStarted = true;
+    import("./public-media.js?v=4").catch((error) => {
+      console.error("Public media module could not start", error);
+    });
+  }
+  function openCategory(buttonId, sectionId) {
+    const button = document.getElementById(buttonId);
+    const section = document.getElementById(sectionId);
+    if (!button || !section) return;
+    const opening = section.hidden;
+    section.hidden = !opening;
+    button.setAttribute("aria-expanded", String(opening));
+    if (opening) {
+      startPublicMedia();
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  $("#music-toggle")?.addEventListener("click", () => openCategory("music-toggle", "music"));
+  $("#shorts-toggle")?.addEventListener("click", () => openCategory("shorts-toggle", "shorts"));
+  $("#videos-toggle")?.addEventListener("click", () => openCategory("videos-toggle", "videos"));
+  $("#photos-toggle")?.addEventListener("click", () => {
+    const panel = $("#photos-panel");
+    const button = $("#photos-toggle");
+    if (!panel || !button) return;
     const opening = panel.hidden;
     panel.hidden = !opening;
-    toggle.setAttribute("aria-expanded", String(opening));
-    if (opening) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    button.setAttribute("aria-expanded", String(opening));
+    if (opening) {
+      startPublicMedia();
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   });
 
   const messages = [
@@ -45,44 +73,4 @@
     }
   });
   showSignal();
-
-  // Load Firebase-backed public media only when a media section is near the screen.
-  // This keeps the first homepage view lightweight and avoids blocking initial rendering.
-  let publicMediaStarted = false;
-  function startPublicMedia() {
-    if (publicMediaStarted) return;
-    publicMediaStarted = true;
-    import("./public-media.js?v=4").catch((error) => {
-      console.error("Public media module could not start", error);
-      ["public-audio", "public-shorts", "public-videos", "public-photos"].forEach((id) => {
-        const node = document.getElementById(id);
-        if (node) node.textContent = "Media is temporarily unavailable. Please try again later.";
-      });
-    });
-  }
-  const mediaSections = ["#music", "#shorts", "#videos", "#photos-panel"]
-    .map((selector) => $(selector)).filter(Boolean);
-  if ("IntersectionObserver" in window && mediaSections.length) {
-    const mediaObserver = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        startPublicMedia();
-        mediaObserver.disconnect();
-      }
-    }, { rootMargin: "250px 0px" });
-    mediaSections.forEach((section) => mediaObserver.observe(section));
-  } else {
-    window.addEventListener("load", startPublicMedia, { once: true });
-  }
-
-  // Safe static fallback: the page stays usable without Firebase configuration.
-  const placeholders = [
-    ["public-audio", "Music library will appear here when tracks are published."],
-    ["public-shorts", "Empire Shorts coming soon."],
-    ["public-videos", "Official videos coming soon."],
-    ["public-photos", "Photos will appear here when published."]
-  ];
-  placeholders.forEach(([id, message]) => {
-    const node = document.getElementById(id);
-    if (node && !node.children.length) node.textContent = message;
-  });
 })();
