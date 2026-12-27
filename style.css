@@ -223,3 +223,14 @@ body{padding-bottom:170px}
 /* Gold separators frame BOHEE at the center of the artist line */
 .hero-artists i{color:var(--gold);font-style:normal;display:inline-block;margin:0 7px;font-weight:500}
 .hero-artists span{color:var(--gold);border:0!important;padding:0!important;margin:0!important}
+
+
+/* Footer social media icons */
+.social-links{align-items:center;gap:16px;flex-wrap:wrap}
+.social-links .social-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid #6d1728;border-radius:13px;background:#10090b;transition:transform .2s,box-shadow .2s,border-color .2s}
+.social-links .social-icon svg{width:23px;height:23px;fill:currentColor}
+.social-links .social-icon.youtube{color:#ff3155}
+.social-links .social-icon.instagram{color:#e4405f}
+.social-links .social-icon.facebook{color:#1877f2}
+.social-links .social-icon.spotify{color:#1ed760}
+.social-links .social-icon:hover,.social-links .social-icon:focus-visible{transform:translateY(-3px);border-color:#ff3155;box-shadow:0 0 13px #ff315577;outline:none}
