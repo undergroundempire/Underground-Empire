@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=59">
+<link rel="stylesheet" href="./style.css?v=60">
 <link rel="stylesheet" href="./public-media.css?v=4">
 </head>
 <body>
@@ -37,16 +37,16 @@
 <section class="explore section-wrap" id="explore">
 
 <div class="tile-grid">
-<a class="feature-tile" href="#music"><span class="tile-icon">♫</span><span class="tile-label">THE SOUND</span><strong>MUSIC</strong><span class="tile-arrow">↗</span></a>
+<button class="feature-tile" id="music-toggle" type="button" aria-expanded="false" aria-controls="music"><span class="tile-icon">♫</span><span class="tile-label">THE SOUND</span><strong>MUSIC</strong><span class="tile-arrow">↗</span></button>
 <button class="feature-tile" id="photos-toggle" type="button" aria-expanded="false" aria-controls="photos-panel"><span class="tile-icon">▧</span><span class="tile-label">THE COLLECTION</span><strong>PHOTOS</strong><span class="tile-arrow">↗</span></button>
-<a class="feature-tile" href="#shorts"><span class="tile-icon">▣</span><span class="tile-label">QUICK WATCH</span><strong>SHORTS</strong><span class="tile-arrow">↗</span></a>
-<a class="feature-tile" href="#videos"><span class="tile-icon">▶</span><span class="tile-label">THE VISUALS</span><strong>VIDEOS</strong><span class="tile-arrow">↗</span></a>
+<button class="feature-tile" id="shorts-toggle" type="button" aria-expanded="false" aria-controls="shorts"><span class="tile-icon">▣</span><span class="tile-label">QUICK WATCH</span><strong>SHORTS</strong><span class="tile-arrow">↗</span></a>
+<button class="feature-tile" id="videos-toggle" type="button" aria-expanded="false" aria-controls="videos"><span class="tile-icon">▶</span><span class="tile-label">THE VISUALS</span><strong>VIDEOS</strong><span class="tile-arrow">↗</span></a>
 </div>
 <div id="photos-panel" class="photo-panel" hidden><div class="panel-top"><h3>PHOTO <em>ARCHIVE</em></h3><span>THE EMPIRE COLLECTION</span></div><div id="public-photos" class="photo-folders"><p class="empty">Photos will appear here when published.</p></div></div>
 </section>
-<section class="media-section section-wrap" id="music"><div class="section-heading"><p>FRESH FROM THE UNDERGROUND</p><h2>LATEST <em>RELEASES</em></h2></div><div id="public-audio" class="media-grid"><p class="empty">Music player will appear here when songs are published.</p></div></section>
-<section class="media-section section-wrap" id="shorts"><div class="section-heading"><p>FAST. RAW. ORIGINAL.</p><h2>EMPIRE <em>SHORTS</em></h2></div><div id="public-shorts" class="media-grid"><p class="empty">New shorts coming soon.</p></div></section>
-<section class="media-section section-wrap" id="videos"><div class="section-heading"><p>OFFICIAL VISUALS</p><h2>WATCH <em>THE EMPIRE</em></h2></div><div id="public-videos" class="media-grid"><p class="empty">Official videos coming soon.</p></div></section>
+<section class="media-section section-wrap" id="music" hidden><div class="section-heading"><p>FRESH FROM THE UNDERGROUND</p><h2>LATEST <em>RELEASES</em></h2></div><div id="public-audio" class="media-grid"><p class="empty">Music player will appear here when songs are published.</p></div></section>
+<section class="media-section section-wrap" id="shorts" hidden><div class="section-heading"><p>FAST. RAW. ORIGINAL.</p><h2>EMPIRE <em>SHORTS</em></h2></div><div id="public-shorts" class="media-grid"><p class="empty">New shorts coming soon.</p></div></section>
+<section class="media-section section-wrap" id="videos" hidden><div class="section-heading"><p>OFFICIAL VISUALS</p><h2>WATCH <em>THE EMPIRE</em></h2></div><div id="public-videos" class="media-grid"><p class="empty">Official videos coming soon.</p></div></section>
 <section class="signal-section"><div class="signal-inner"><div class="signal-symbol">♛</div><p class="eyebrow">THE EMPIRE TRANSMISSION</p><h2>EMPIRE <em>SIGNAL</em></h2><blockquote id="empire-quote">REAL MUSIC. REAL VIBES. NO LIMITS.</blockquote><div class="signal-actions"><button id="signal-next" type="button">NEW SIGNAL ↻</button><button id="signal-copy" type="button">COPY MESSAGE</button></div><small id="signal-feedback" aria-live="polite">A message from the underground.</small></div></section>
 <section class="closing section-wrap">
 <article class="info-panel" id="upcoming"><p class="eyebrow">NEXT CHAPTER</p><h2>COMING <em>SOON</em></h2><p>New releases, visuals and announcements are on the way.</p><span class="coming-line"></span></article>
@@ -54,5 +54,5 @@
 </section>
 </main>
 <footer class="footer"><div class="footer-crown">♛</div><div class="footer-name">UNDERGROUND <em>EMPIRE</em></div><p>BOHEE · VEXER · FLEXER</p><p class="footer-motto">REAL MUSIC / REAL VIBES / UNDERGROUND CULTURE</p><div class="social-links"><a href="https://youtube.com/@boheeofficial" target="_blank" rel="noopener">YOUTUBE ↗</a><a href="https://open.spotify.com/artist/4DmqbiUFrK0QehFuaCbHlI" target="_blank" rel="noopener">SPOTIFY ↗</a></div><small>© 2012–2026 UNDERGROUND EMPIRE. ALL RIGHTS RESERVED.</small></footer>
-<script src="./script.js?v=53"></script>
+<script src="./script.js?v=54"></script>
 </body></html>
