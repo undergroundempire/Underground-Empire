@@ -133,45 +133,10 @@ function buildMusicPlayer(root, tracks) {
   root.append(player);
   selectTrack(0, false);
 }
-function renderKashmirSlideshow(photos) {
-  const root = document.getElementById("kashmir-slides");
-  const caption = document.getElementById("kashmir-caption");
-  if (!root || !caption) return;
-  root.replaceChildren();
-  if (!photos.length) {
-    root.textContent = "Kashmir photos will appear here after the admin uploads and publishes them.";
-    return;
-  }
-  let current = 0;
-  const slides = photos.map((item, index) => {
-    const img = document.createElement("img");
-    img.className = "kashmir-slide" + (index === 0 ? " active" : "");
-    img.src = item.url;
-    img.alt = item.title || "Kashmir photo";
-    img.loading = index === 0 ? "eager" : "lazy";
-    root.append(img);
-    return img;
-  });
-  const show = index => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
-    const item = photos[current];
-    caption.textContent = (item.title || "Kashmir") + (item.folder ? " · " + item.folder : " · Kashmir photo collection");
-    let oldDownload = caption.querySelector("a");
-    if (oldDownload) oldDownload.remove();
-    caption.append(" ", downloadLink(item.url, safeName(item.fileName || (item.title + ".jpg")), "↓ Download image"));
-  };
-  document.getElementById("kashmir-prev")?.addEventListener("click", () => show(current - 1));
-  document.getElementById("kashmir-next")?.addEventListener("click", () => show(current + 1));
-  if (slides.length > 1) window.setInterval(() => show(current + 1), 5000);
-  show(0);
-}
 async function render() {
   try {
     const snap = await getDocs(query(collection(db, "media"), where("status", "==", "published")));
     const items = snap.docs.map(d => d.data());
-    const photos = items.filter(x => x.kind === "photo").sort((a, b) => (b.publishedAt?.seconds || 0) - (a.publishedAt?.seconds || 0));
-    renderKashmirSlideshow(photos);
     for (const [kind, id] of Object.entries(containers)) {
       const root = document.getElementById(id);
       if (!root) continue;
