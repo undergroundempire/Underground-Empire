@@ -111,3 +111,20 @@
  .feature-tile .tile-icon{font-size:32px}
  .feature-tile strong{font-size:16px}
 }
+
+
+/* Mobile opening-screen correction: compact hero, preserve neon cards */
+@media (max-width:760px){
+  .hero{min-height:255px !important;padding:0 !important}
+  .hero-content{padding:18px 12px !important}
+  .hero-crown{font-size:27px !important;line-height:1 !important;transform:none !important;margin:0 0 3px !important}
+  .hero h1{font-size:clamp(29px,7.4vw,38px) !important;line-height:1.02 !important;letter-spacing:1px !important;margin:0 0 9px !important}
+  .hero-artists{font-size:8px !important;letter-spacing:1.8px !important;margin:5px 0 0 !important}
+  .hero-artists span{padding:0 5px !important;margin:0 2px !important}
+  .hero-tagline{font-size:7px !important;letter-spacing:.7px !important;margin-top:9px !important}
+  .hero-rule{font-size:8px !important;letter-spacing:3px !important;margin:8px 0 0 !important;gap:10px !important}
+  .hero-rule span{width:28px !important}
+  .hero:before{width:270px !important;height:270px !important}
+  .hero:after{width:330px !important;height:330px !important}
+  .explore.section-wrap{padding-top:10px !important}
+}
