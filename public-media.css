@@ -17,3 +17,9 @@
 .ue-media-card{border-color:#6d1728;background:linear-gradient(145deg,#180a0e,#090607);border-radius:14px}
 .ue-media-card h3{color:#f7f2f3}
 .ue-media-file{border-radius:10px}
+
+.ue-track-wrap{flex:0 0 min(78%,245px);min-width:0;scroll-snap-align:start}
+.ue-track-wrap .ue-track{width:100%;flex:auto}
+.ue-track-wrap .ue-download{margin:4px 0 0;padding:6px 9px}
+.ue-track-wrap.active .ue-download{border-color:#ff3155}
+@media(max-width:600px){.ue-track-wrap{flex-basis:82%}}
