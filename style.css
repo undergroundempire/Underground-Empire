@@ -198,7 +198,7 @@ body{padding-bottom:170px}
 [hidden]{display:none!important}
 .feature-tile{cursor:pointer}
 
-/* BOHEE VEXER & FLEXER: simple one-time typing reveal, no blinking cursor */
+/* BOHEE VEXER & FLEXER: continuous typing loop, no blinking cursor */
 .hero-artists{
   display:block;
   width:fit-content;
@@ -209,10 +209,12 @@ body{padding-bottom:170px}
   margin-right:auto;
   animation:none;
 }
- .hero-artists.type-start{animation:ueArtistTyping 2.6s steps(21,end) both;}
+.hero-artists.type-start{animation:ueArtistTyping 5s steps(21,end) infinite;}
 @keyframes ueArtistTyping{
-  from{clip-path:inset(0 100% 0 0)}
-  to{clip-path:inset(0 0 0 0)}
+  0%{clip-path:inset(0 100% 0 0)}
+  45%{clip-path:inset(0 0 0 0)}
+  85%{clip-path:inset(0 0 0 0)}
+  86%,100%{clip-path:inset(0 100% 0 0)}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-artists{animation:none;clip-path:none}
