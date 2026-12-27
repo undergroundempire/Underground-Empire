@@ -60,3 +60,21 @@
  .feature-tile strong { font-size:17px; }
  .tile-arrow { right:13px; bottom:13px; }
 }
+
+
+/* Cleaner hero hierarchy: crown sits close above the title */
+.hero-content { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.hero-crown { order:0; margin:0 0 -4px; font-size:38px; line-height:1; transform:translateY(-10px); }
+.hero h1 { order:1; margin:0 0 14px; }
+.hero-artists { order:2; margin:8px 0 0; }
+.hero-tagline { order:3; margin-top:20px; }
+.hero-rule { order:4; margin-top:17px; }
+@media(max-width:760px) {
+ .hero { min-height:300px; }
+ .hero-content { padding:24px 12px; }
+ .hero-crown { font-size:30px; margin-bottom:-3px; transform:translateY(-7px); }
+ .hero h1 { font-size:clamp(31px,8vw,46px); margin-bottom:8px; }
+ .hero-artists { font-size:9px; margin-top:5px; }
+ .hero-tagline { margin-top:12px; }
+ .hero-rule { margin-top:10px; }
+}
