@@ -44,7 +44,28 @@ function renderScheduledPosts(items){
         await loadMedia();
       }catch(err){console.error("Schedule cancellation failed",err);cancel.disabled=false;cancel.textContent="Cancel schedule";alert("Could not cancel this schedule. Check Firestore Rules.");}
     });
-    card.append(info,cancel);target.append(card);
+    const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="Change date/time";
+    edit.addEventListener("click",async()=>{
+      const date=prompt("New date (YYYY-MM-DD), India time:",entry.plan.date||"");
+      if(date===null)return;
+      const time=prompt("New time (HH:MM), India time:",entry.plan.time||"");
+      if(time===null)return;
+      let scheduledAt;
+      try{scheduledAt=indiaDateTimeToIso(date.trim(),time.trim());}
+      catch(error){alert(error.message);return;}
+      if(Date.parse(scheduledAt)<=Date.now()){alert("Choose a future date and time.");return;}
+      edit.disabled=true;edit.textContent="Saving…";
+      try{
+        await updateDoc(doc(db,"media",entry.item.id),{
+          ["platformSchedule."+entry.platform+".date"]:date.trim(),
+          ["platformSchedule."+entry.platform+".time"]:time.trim(),
+          ["platformSchedule."+entry.platform+".scheduledAt"]:scheduledAt,
+          ["platformSchedule."+entry.platform+".timeZone"]:"Asia/Kolkata"
+        });
+        await loadMedia();
+      }catch(err){console.error("Schedule update failed",err);edit.disabled=false;edit.textContent="Change date/time";alert("Could not update this schedule. Check Firestore Rules.");}
+    });
+    card.append(info,edit,cancel);target.append(card);
   }
 }
 async function loadMedia(){const user=auth.currentUser;if(!user||user.uid!==ADMIN_UID)return;const list=$("mediaList");list.textContent="Loading…";try{const snap=await getDocs(collection(db,"media")),items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderScheduledPosts(items);list.replaceChildren();if(!items.length){list.textContent="No uploads yet.";return;}for(const item of items){const card=document.createElement("article");card.className="item";const info=document.createElement("div"),title=document.createElement("h3"),meta=document.createElement("p"),status=document.createElement("p");title.textContent=item.title;meta.textContent=item.kind==="photo"?"photo · "+((item.folder==="Gallery"?"Photos":item.folder)||"Photos"):item.kind==="video"?"video · Videos":item.kind==="short"?"video · Shorts":"audio";status.className="status";status.textContent=item.status==="published"?"PUBLISHED":"DRAFT";
