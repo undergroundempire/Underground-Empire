@@ -13,7 +13,7 @@ function cardFor(item) {
   const card = document.createElement("article"); card.className = "ue-media-card";
   const title = document.createElement("h3"); title.textContent = item.title; card.append(title);
   let media;
-  if (item.kind === "photo") { media = document.createElement("img"); media.src = item.url; media.alt = item.title; media.loading = "lazy"; }
+  if (item.kind === "photo") { media = document.createElement("img"); media.src = item.url; media.alt = item.title; media.loading = "lazy"; media.decoding = "async"; }
   if (item.kind === "audio") { media = document.createElement("audio"); media.controls = true; media.preload = "none"; media.src = item.url; }
   if (item.kind === "video" || item.kind === "short") { media = document.createElement("video"); media.controls = true; media.preload = "metadata"; media.playsInline = true; media.src = item.url; }
   if (media) { media.className = "ue-media-file"; card.append(media); }
