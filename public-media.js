@@ -13,7 +13,8 @@ function safeName(value) {
 function downloadLink(url, filename, label = "↓ Download") {
   const link = document.createElement("a");
   link.className = "ue-download";
-  link.href = url;
+  const forcedDownloadUrl = typeof url === "string" && url.includes("res.cloudinary.com") ? url.replace("/upload/", "/upload/fl_attachment/") : url;
+  link.href = forcedDownloadUrl;
   link.download = filename || "underground-empire-media";
   link.target = "_blank";
   link.rel = "noopener";
@@ -113,7 +114,7 @@ function buildMusicPlayer(root, tracks) {
     play.textContent = "▶";
     button.append(number, label, play);
     button.addEventListener("click", () => selectTrack(i, true));
-    wrap.append(button, downloadLink(track.url, safeName(track.title) + ".mp3", "↓ Download"));
+    wrap.append(button, downloadLink(track.url, safeName(track.fileName || (track.title + ".mp3")), "↓ Download"));
     list.append(wrap);
   });
   const controls = document.createElement("div");
