@@ -5,6 +5,8 @@ on:
     branches: ["main"]
     paths:
       - "workers/youtube-scheduler/**"
+      - "admin.js"
+      - "admin.html"
       - ".github/workflows/youtube-scheduler-tests.yml"
 
 permissions:
