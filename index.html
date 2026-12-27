@@ -9,10 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>html,body{min-height:100%;margin:0;background:#050505;color:#f7f2f3}body{font-family:Arial,sans-serif}main,header,footer{color:#f7f2f3}.intro{position:fixed;inset:0;z-index:100;background:#050505;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;animation:introFailSafe .7s ease 7s forwards}.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}@keyframes introFailSafe{to{opacity:0;visibility:hidden;pointer-events:none}}.intro-mark{font-size:58px;color:#ff3155}.intro h1{font-size:clamp(28px,7vw,58px);letter-spacing:2px}.enter-btn{border:0;border-radius:14px;padding:14px 24px;background:#ff3155;color:#050505;font-weight:800;cursor:pointer}</style>\n<link rel="stylesheet" href="./style.css?v=70">
+<style>html,body{min-height:100%;margin:0;background:#050505;color:#f7f2f3}body{font-family:Arial,sans-serif}main,header,footer{color:#f7f2f3}.intro{position:fixed;inset:0;z-index:100;background:#050505;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;animation:introFailSafe .7s ease 7s forwards}.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}@keyframes introFailSafe{to{opacity:0;visibility:hidden;pointer-events:none}}.intro-mark{font-size:58px;color:#ff3155}.intro h1{font-size:clamp(28px,7vw,58px);letter-spacing:2px}.enter-btn{border:0;border-radius:14px;padding:14px 24px;background:#ff3155;color:#050505;font-weight:800;cursor:pointer}</style>
+<style>body{visibility:hidden;animation:siteFailOpen 0s 2.5s forwards}@keyframes siteFailOpen{to{visibility:visible}}#maintenanceScreen{display:none;min-height:100vh;box-sizing:border-box;padding:28px;text-align:center;background:#050505;color:#f7f2f3;align-items:center;justify-content:center;flex-direction:column;font-family:Arial,sans-serif}body.maintenance-mode>#maintenanceScreen{display:flex}body.maintenance-mode>:not(#maintenanceScreen){display:none!important}#maintenanceScreen .crown{font-size:56px;color:#ff3155}#maintenanceScreen h1{font-family:Georgia,serif;letter-spacing:2px}#maintenanceScreen p{color:#bbb;max-width:480px;line-height:1.7}</style>
+<link rel="stylesheet" href="./style.css?v=70">
 <link rel="stylesheet" href="./public-media.css?v=4">
 </head>
 <body>
+<div id="maintenanceScreen" role="status" aria-live="polite"><div class="crown">♛</div><h1>UNDERGROUND EMPIRE</h1><h2>WE’LL BE BACK SOON</h2><p>Our website is temporarily closed for updates. Please check back shortly.</p></div>
 <div class="intro" id="intro">
   <div class="intro-mark">♛</div>
   <h1>UNDERGROUND <span>EMPIRE</span></h1>
@@ -51,5 +54,6 @@
 </section>
 </main>
 <footer class="footer"><div class="footer-crown">♛</div><div class="footer-name">UNDERGROUND <em>EMPIRE</em></div><p>BOHEE · VEXER · FLEXER</p><p class="footer-motto">REAL MUSIC / REAL VIBES / UNDERGROUND CULTURE</p><div class="social-links"><a href="https://youtube.com/@boheeofficial" target="_blank" rel="noopener">YOUTUBE ↗</a><a href="https://open.spotify.com/artist/4DmqbiUFrK0QehFuaCbHlI" target="_blank" rel="noopener">SPOTIFY ↗</a></div><small>© 2012–2026 UNDERGROUND EMPIRE. ALL RIGHTS RESERVED.</small></footer>
+<script type="module" src="./site-status.js?v=1"></script>
 <script src="./script.js?v=57"></script>
 </body></html>
