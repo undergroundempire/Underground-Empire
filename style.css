@@ -203,9 +203,9 @@ body{padding-bottom:170px}
   white-space:nowrap;
   margin-left:auto;
   margin-right:auto;
-  animation:ueArtistTyping 2.6s steps(21,end) .35s both;
+  animation:none;
 }
-@keyframes ueArtistTyping{
+ .hero-artists.type-start{animation:ueArtistTyping 2.6s steps(21,end) both;}\n@keyframes ueArtistTyping{
   from{clip-path:inset(0 100% 0 0)}
   to{clip-path:inset(0 0 0 0)}
 }
