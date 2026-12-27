@@ -209,7 +209,7 @@ body{padding-bottom:170px}
   margin-right:auto;
   animation:none;
 }
-.hero-artists.type-start{animation:ueArtistTyping 5s steps(12,end) infinite;}
+.hero-artists.type-start{animation:ueArtistTyping 5s steps(21,end) infinite;}
 @keyframes ueArtistTyping{
   0%{clip-path:inset(0 100% 0 0)}
   45%{clip-path:inset(0 0 0 0)}
