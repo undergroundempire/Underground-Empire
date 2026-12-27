@@ -4,6 +4,10 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null && request.auth.uid == "YLMuCn6P34XddV9ZCFEJApoOP1u2";
     }
+    match /siteContent/{docId} {
+      allow read: if docId == "siteStatus" || docId == "homepage" || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
     match /media/{mediaId} {
       allow read: if isAdmin() || resource.data.status == "published";
       allow create: if isAdmin()
