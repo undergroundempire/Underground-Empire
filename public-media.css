@@ -13,3 +13,7 @@
 .ue-track{border-radius:14px;border-color:rgba(255,45,80,.65);box-shadow:inset 0 0 14px rgba(180,0,35,.12)}
 .ue-track.active{border-color:#ff4263;box-shadow:0 0 7px #ff3154,0 0 18px rgba(220,0,45,.55),inset 0 0 18px rgba(180,0,35,.2)}
 .ue-player-nav button{border-color:#e52b4c;color:#ff7288;box-shadow:0 0 8px rgba(230,0,45,.2)}
+
+.ue-media-card{border-color:#6d1728;background:linear-gradient(145deg,#180a0e,#090607);border-radius:14px}
+.ue-media-card h3{color:#f7f2f3}
+.ue-media-file{border-radius:10px}
