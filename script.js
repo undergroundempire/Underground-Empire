@@ -46,6 +46,34 @@
   });
   showSignal();
 
+  // Load Firebase-backed public media only when a media section is near the screen.
+  // This keeps the first homepage view lightweight and avoids blocking initial rendering.
+  let publicMediaStarted = false;
+  function startPublicMedia() {
+    if (publicMediaStarted) return;
+    publicMediaStarted = true;
+    import("./public-media.js?v=3").catch((error) => {
+      console.error("Public media module could not start", error);
+      ["public-audio", "public-shorts", "public-videos", "public-photos"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = "Media is temporarily unavailable. Please try again later.";
+      });
+    });
+  }
+  const mediaSections = ["#music", "#shorts", "#videos", "#photos-panel"]
+    .map((selector) => $(selector)).filter(Boolean);
+  if ("IntersectionObserver" in window && mediaSections.length) {
+    const mediaObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        startPublicMedia();
+        mediaObserver.disconnect();
+      }
+    }, { rootMargin: "250px 0px" });
+    mediaSections.forEach((section) => mediaObserver.observe(section));
+  } else {
+    window.addEventListener("load", startPublicMedia, { once: true });
+  }
+
   // Safe static fallback: the page stays usable without Firebase configuration.
   const placeholders = [
     ["public-audio", "Music library will appear here when tracks are published."],
