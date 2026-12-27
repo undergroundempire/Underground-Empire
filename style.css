@@ -193,7 +193,11 @@ body{padding-bottom:170px}
  .ue-player{bottom:6px;width:calc(100% - 12px);max-height:31vh;padding:9px}
  .ue-track{flex-basis:75%}
 }
-\n/* Category content must remain hidden until its matching tile is tapped. */\n[hidden]{display:none!important}\n.feature-tile{cursor:pointer}\n
+
+/* Category content must remain hidden until its matching tile is tapped. */
+[hidden]{display:none!important}
+.feature-tile{cursor:pointer}
+
 /* BOHEE VEXER & FLEXER: simple one-time typing reveal, no blinking cursor */
 .hero-artists{
   display:block;
@@ -205,7 +209,8 @@ body{padding-bottom:170px}
   margin-right:auto;
   animation:none;
 }
- .hero-artists.type-start{animation:ueArtistTyping 2.6s steps(21,end) both;}\n@keyframes ueArtistTyping{
+ .hero-artists.type-start{animation:ueArtistTyping 2.6s steps(21,end) both;}
+@keyframes ueArtistTyping{
   from{clip-path:inset(0 100% 0 0)}
   to{clip-path:inset(0 0 0 0)}
 }
