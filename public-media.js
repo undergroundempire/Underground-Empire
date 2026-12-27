@@ -48,7 +48,7 @@ function cardFor(item) {
   const actions = document.createElement("div");
   actions.className = "ue-media-actions";
   const extension = item.kind === "photo" ? ".jpg" : item.kind === "audio" ? ".mp3" : ".mp4";
-  actions.append(downloadLink(item.url, safeName(item.title) + extension));
+  actions.append(downloadLink(item.url, safeName(item.fileName || (item.title + extension))));
   card.append(actions);
   return card;
 }
@@ -84,7 +84,7 @@ function buildMusicPlayer(root, tracks) {
   const list = document.createElement("div");
   list.className = "ue-track-slider";
   let current = 0;
-  const currentDownload = downloadLink(tracks[0].url, safeName(tracks[0].title) + ".mp3", "↓ Download current song");
+  const currentDownload = downloadLink(tracks[0].url, safeName(tracks[0].fileName || (tracks[0].title + ".mp3")), "↓ Download current song");
   function selectTrack(i, autoplay) {
     current = (i + tracks.length) % tracks.length;
     const track = tracks[current];
@@ -92,7 +92,7 @@ function buildMusicPlayer(root, tracks) {
     artist.textContent = track.artist || "Bohee • Vexer • Flexer";
     audio.src = track.url;
     currentDownload.href = track.url;
-    currentDownload.download = safeName(track.title) + ".mp3";
+    currentDownload.download = safeName(track.fileName || (track.title + ".mp3"));
     [...list.querySelectorAll(".ue-track-wrap")].forEach((el, n) => el.classList.toggle("active", n === current));
     if (autoplay) audio.play().catch(() => {});
   }
@@ -158,7 +158,7 @@ function renderKashmirSlideshow(photos) {
     caption.textContent = (item.title || "Kashmir") + (item.folder ? " · " + item.folder : " · Kashmir photo collection");
     let oldDownload = caption.querySelector("a");
     if (oldDownload) oldDownload.remove();
-    caption.append(" ", downloadLink(item.url, safeName(item.title) + ".jpg", "↓ Download image"));
+    caption.append(" ", downloadLink(item.url, safeName(item.fileName || (item.title + ".jpg")), "↓ Download image"));
   };
   document.getElementById("kashmir-prev")?.addEventListener("click", () => show(current - 1));
   document.getElementById("kashmir-next")?.addEventListener("click", () => show(current + 1));
