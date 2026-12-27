@@ -209,7 +209,7 @@ body{padding-bottom:170px}
   margin-right:auto;
   animation:none;
 }
-.hero-artists.type-start{animation:ueArtistTyping 5s steps(21,end) infinite;}
+.hero-artists.type-start{animation:ueArtistTyping 5s steps(19,end) infinite;}
 @keyframes ueArtistTyping{
   0%{clip-path:inset(0 100% 0 0)}
   45%{clip-path:inset(0 0 0 0)}
@@ -219,3 +219,6 @@ body{padding-bottom:170px}
 @media(prefers-reduced-motion:reduce){
   .hero-artists{animation:none;clip-path:none}
 }
+
+/* Keep the three artist names clean with no separator bars */
+.hero-artists span{border:0!important;padding:0!important;margin:0!important}
