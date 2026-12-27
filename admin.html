@@ -22,6 +22,11 @@
     </section>
     <section id="dashboard" class="hidden">
       <div class="heading"><div><p class="eyebrow">CONTENT CONTROL</p><h1>Media Dashboard</h1><p id="signedInAs"></p></div><button id="logoutBtn" class="secondary">Log out</button></div>
+      <section class="panel" id="siteAvailabilityPanel">
+        <div class="heading"><div><p class="eyebrow">SITE CONTROL</p><h2>Website Availability</h2></div><span id="siteStatusLabel" class="status">Checking…</span></div>
+        <label class="site-switch-row"><span><strong>Website ON / OFF</strong><small>OFF karne par visitors ko maintenance screen dikhegi. Admin panel accessible rahega.</small></span><input id="siteAvailabilityToggle" type="checkbox" disabled></label>
+        <p id="siteAvailabilityMessage" class="message" role="status">Loading website status…</p>
+      </section>
       <section class="panel">
         <h2>Upload new media</h2>
         <form id="uploadForm">
@@ -59,6 +64,6 @@
     </section>
   </main>
   <footer>Underground Empire · Private admin area</footer>
-  <script type="module" src="admin.js?v=29"></script>
+  <script type="module" src="admin.js?v=30"></script>
 </body>
 </html>
