@@ -128,3 +128,84 @@
   .hero:after{width:330px !important;height:330px !important}
   .explore.section-wrap{padding-top:10px !important}
 }
+
+
+/* RED REIGN — approved black and red visual system */
+:root{--bg:#050505;--panel:#10090b;--panel2:#180b0f;--gold:#ff294d;--gold2:#ff7087;--muted:#a19a9c;--line:rgba(255,35,70,.34);--white:#f7f2f3}
+body{background:#050505;color:var(--white)}
+.topbar{background:rgba(5,5,5,.96);border-bottom-color:#4c101d}
+.brand-mark,.brand b,.footer-name em,.footer-crown,.social-links a{color:#ff3155}
+.admin-link{border-color:#e21f43;color:#ff607b;border-radius:24px}
+.hero{min-height:350px;background:radial-gradient(ellipse at 50% 45%,#26080f 0,#100609 48%,#050505 80%)}
+.hero:before,.hero:after{border-color:rgba(255,35,70,.12)}
+.hero-grid{opacity:.08;background-image:linear-gradient(rgba(255,30,65,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,30,65,.1) 1px,transparent 1px)}
+.hero-crown{color:#ff3155;text-shadow:0 0 10px #ff1744,0 0 30px #c40032}
+.hero h1{font-size:clamp(34px,7vw,68px);text-shadow:0 0 22px rgba(255,0,45,.2)}
+.hero h1 em,.section-heading h2 em,.signal-inner h2 em,.info-panel h2 em{color:#ff3155}
+.hero-artists span{border-color:#ff3155}
+.hero-tagline{color:#c7bfc1}
+.hero-rule{color:#ff3155}.hero-rule span{background:#ff3155}
+.section-heading>p,.eyebrow{color:#ff536e}
+.tile-grid{gap:12px}
+.feature-tile{border:1px solid #ff3155!important;border-radius:16px;background:linear-gradient(145deg,#1b080d,#090607)!important;box-shadow:0 0 7px #ff174455,0 0 20px #e0003333,inset 0 0 22px #d0003022!important}
+.feature-tile:hover,.feature-tile:focus-visible{border-color:#ff6b83!important;box-shadow:0 0 10px #ff3155,0 0 28px #e0003377,inset 0 0 25px #d0003044!important}
+.feature-tile .tile-icon,.feature-tile .tile-arrow{color:#ff3155;text-shadow:0 0 14px #ff1744}
+.photo-panel,.premium-player,.public-media-card,.info-panel{border-color:#6d1728;background:linear-gradient(145deg,#180a0e,#090607)}
+.signal-section{border-color:#50101d;background:radial-gradient(ellipse at center,#23080f,#050505 72%)}
+.signal-symbol,.signal-actions button,.signal-inner small{color:#ff4565}
+.signal-actions button{border-color:#9c2039}
+.signal-actions button:hover{background:#ff3155;color:#050505}
+.footer{border-color:#4c101d}
+.intro{background:radial-gradient(ellipse at center,#260810,#050505 70%)}
+.intro-mark,.intro-overline,.intro h1 span{color:#ff3155}
+.enter-btn{background:#ff3155;color:#050505;box-shadow:0 0 28px #ff174455}
+@media(max-width:760px){
+ .hero{min-height:255px}
+ .hero-content{padding:22px 12px}
+ .hero-crown{font-size:29px;margin-bottom:2px}
+ .hero h1{font-size:clamp(30px,8vw,44px);margin:4px 0 7px}
+ .hero-artists{font-size:9px;letter-spacing:2px;margin-top:2px}
+ .hero-tagline{font-size:7px;margin-top:9px}
+ .hero-rule{font-size:8px;margin-top:7px}
+ .explore.section-wrap{padding-top:14px}
+ .feature-tile{min-height:112px;padding:12px}
+ .feature-tile .tile-icon{font-size:31px}
+ .feature-tile strong{font-size:16px}
+}
+.kashmir-live{padding-top:28px;padding-bottom:28px}
+.kashmir-heading{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.kashmir-heading>div:nth-child(2){flex:1}
+.kashmir-heading p{margin:0;color:#aaa;font-size:8px;letter-spacing:2px}
+.kashmir-heading h2{margin:0;font-family:Cinzel,serif;font-size:clamp(19px,4vw,30px)}
+.kashmir-heading h2 em{color:#ff3155;font-style:normal}
+.live-pill{font-size:10px;font-weight:800;color:#fff;background:#e7193e;border-radius:5px;padding:5px 9px;box-shadow:0 0 13px #ff174477}
+.kashmir-controls{display:flex;gap:7px}
+.kashmir-controls button{width:34px;height:34px;border:1px solid #ff3155;border-radius:50%;background:#100609;color:#ff4565;font-size:23px;cursor:pointer}
+.kashmir-slides{position:relative;min-height:150px;border:1px solid #ff3155;border-radius:15px;overflow:hidden;background:#100609;box-shadow:0 0 14px #e0003344}
+.kashmir-slide{display:none;width:100%;height:clamp(170px,34vw,330px);object-fit:cover}
+.kashmir-slide.active{display:block}
+.kashmir-caption{padding:8px 3px;color:#d9cdd0;font-size:11px}
+.ue-download{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;padding:8px 11px;border:1px solid #d92749;border-radius:20px;background:#17080d;color:#ff7188;font-size:10px;font-weight:700;letter-spacing:.5px;text-decoration:none}
+.ue-download:hover,.ue-download:focus-visible{background:#ff3155;color:#080808;outline:none}
+.ue-media-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ue-player{position:fixed;z-index:45;left:50%;bottom:10px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));max-height:34vh;overflow:auto;padding:10px 13px;background:rgba(10,5,7,.97);backdrop-filter:blur(16px);box-shadow:0 0 10px #ff315577,0 0 26px #d0003355}
+body{padding-bottom:170px}
+.ue-player-top{margin-bottom:6px}
+.ue-player-cover{width:44px;height:44px;font-size:23px}
+.ue-player-meta small{font-size:7px}
+.ue-player-meta strong{font-size:14px}
+.ue-player-meta span{font-size:9px}
+.ue-audio{height:32px}
+.ue-playlist-title{margin:6px 0;font-size:8px}
+.ue-track{padding:7px 9px;flex-basis:min(65%,190px)}
+.ue-track-slider{padding-bottom:5px}
+.ue-player-nav{margin-top:4px}
+.ue-player-nav button{padding:6px 10px}
+@media(max-width:600px){
+ body{padding-bottom:180px}
+ .kashmir-heading{gap:8px}
+ .live-pill{font-size:8px;padding:5px 6px}
+ .kashmir-slides{min-height:150px}
+ .ue-player{bottom:6px;width:calc(100% - 12px);max-height:31vh;padding:9px}
+ .ue-track{flex-basis:75%}
+}
