@@ -172,19 +172,6 @@ body{background:#050505;color:var(--white)}
  .feature-tile .tile-icon{font-size:31px}
  .feature-tile strong{font-size:16px}
 }
-.kashmir-live{padding-top:28px;padding-bottom:28px}
-.kashmir-heading{display:flex;align-items:center;gap:13px;margin-bottom:12px}
-.kashmir-heading>div:nth-child(2){flex:1}
-.kashmir-heading p{margin:0;color:#aaa;font-size:8px;letter-spacing:2px}
-.kashmir-heading h2{margin:0;font-family:Cinzel,serif;font-size:clamp(19px,4vw,30px)}
-.kashmir-heading h2 em{color:#ff3155;font-style:normal}
-.live-pill{font-size:10px;font-weight:800;color:#fff;background:#e7193e;border-radius:5px;padding:5px 9px;box-shadow:0 0 13px #ff174477}
-.kashmir-controls{display:flex;gap:7px}
-.kashmir-controls button{width:34px;height:34px;border:1px solid #ff3155;border-radius:50%;background:#100609;color:#ff4565;font-size:23px;cursor:pointer}
-.kashmir-slides{position:relative;min-height:150px;border:1px solid #ff3155;border-radius:15px;overflow:hidden;background:#100609;box-shadow:0 0 14px #e0003344}
-.kashmir-slide{display:none;width:100%;height:clamp(170px,34vw,330px);object-fit:cover}
-.kashmir-slide.active{display:block}
-.kashmir-caption{padding:8px 3px;color:#d9cdd0;font-size:11px}
 .ue-download{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;padding:8px 11px;border:1px solid #d92749;border-radius:20px;background:#17080d;color:#ff7188;font-size:10px;font-weight:700;letter-spacing:.5px;text-decoration:none}
 .ue-download:hover,.ue-download:focus-visible{background:#ff3155;color:#080808;outline:none}
 .ue-media-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -203,9 +190,6 @@ body{padding-bottom:170px}
 .ue-player-nav button{padding:6px 10px}
 @media(max-width:600px){
  body{padding-bottom:180px}
- .kashmir-heading{gap:8px}
- .live-pill{font-size:8px;padding:5px 6px}
- .kashmir-slides{min-height:150px}
  .ue-player{bottom:6px;width:calc(100% - 12px);max-height:31vh;padding:9px}
  .ue-track{flex-basis:75%}
 }
