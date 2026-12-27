@@ -1,0 +1,8 @@
+name = "underground-empire-youtube-scheduler-dev"
+main = "src/index.js"
+compatibility_date = "2026-12-27"
+
+# Development-only scaffold. This configuration is not deployed.
+# Cloudflare Cron uses UTC. The handler currently performs no publishing.
+[triggers]
+crons = ["*/5 * * * *"]
