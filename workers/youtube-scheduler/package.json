@@ -1,0 +1,8 @@
+{
+  "name": "underground-empire-youtube-scheduler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test && node --check ../../admin.js"
+  }
+}
