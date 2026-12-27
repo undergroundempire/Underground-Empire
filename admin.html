@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Underground Empire | Admin</title>
-  <link rel="stylesheet" href="admin.css?v=24">
+  <link rel="stylesheet" href="admin.css?v=25">
 </head>
 <body>
   <header class="top"><a class="brand" href="index.html">♛ UNDERGROUND <span>EMPIRE</span></a><span>ADMIN PANEL</span></header>
@@ -38,6 +38,23 @@
             <option value="video">Videos</option>
           </select></label>
           <label id="photoFolderLabel">Photo folder<select id="photoFolder"><option>Photos</option><option>Events</option><option>Studio</option><option>Posters</option></select></label>
+          <label>Description<textarea id="description" rows="3" maxlength="2000" placeholder="Write a caption or description"></textarea></label>
+          <label>Hashtags<input id="hashtags" maxlength="500" placeholder="#UndergroundEmpire #NewMusic"></label>
+          <section class="social-scheduler">
+            <h3>Social media publishing plan</h3>
+            <p class="hint">Choose platforms and set a separate date/time for each one.</p>
+            <div class="social-profile-links">
+              <a class="social-icon youtube" href="https://youtube.com/@undergroundempiremusic" target="_blank" rel="noopener" aria-label="Open YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a>
+              <a class="social-icon instagram" href="https://www.instagram.com/undergroundempire0000/" target="_blank" rel="noopener" aria-label="Open Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.7-3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></a>
+              <a class="social-icon facebook" href="https://www.facebook.com/share/1AdA5cf89a/" target="_blank" rel="noopener" aria-label="Open Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.9h3l.5-3.5h-3.5V7.4c0-1 .3-1.7 1.8-1.7h1.9V2.6c-.9-.1-1.9-.2-2.8-.2-2.9 0-4.9 1.8-4.9 5v2.2H6.2v3.5h3.3V22h4Z"/></svg></a>
+            </div>
+            <div class="platform-schedule">
+              <label class="platform-row"><span><input id="scheduleYoutube" type="checkbox"> YouTube</span><input id="youtubeDate" type="date"><input id="youtubeTime" type="time"></label>
+              <label class="platform-row"><span><input id="scheduleInstagram" type="checkbox"> Instagram</span><input id="instagramDate" type="date"><input id="instagramTime" type="time"></label>
+              <label class="platform-row"><span><input id="scheduleFacebook" type="checkbox"> Facebook</span><input id="facebookDate" type="date"><input id="facebookTime" type="time"></label>
+            </div>
+            <p class="hint">This saves your publishing plan in Admin. Automatic posting will need secure platform API connections and a scheduled backend, which are not connected yet.</p>
+          </section>
           
           <label>Choose file<input id="file" type="file" accept="image/*" required></label>
           <p class="hint">Choose one file at a time. Keep videos reasonably sized; Firebase usage and billing limits apply.</p>
@@ -64,6 +81,6 @@
     </section>
   </main>
   <footer>Underground Empire · Private admin area</footer>
-  <script type="module" src="admin.js?v=30"></script>
+  <script type="module" src="admin.js?v=31"></script>
 </body>
 </html>
